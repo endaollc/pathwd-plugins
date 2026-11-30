@@ -292,7 +292,7 @@ Screen, always. Edits a task created from a template on the record.
 - **Settings:** **Record Step**; **Task** (the template).
 - **Headless runner:** the task is looked up, then the step is skipped: the task isn't changed.
 - **In `pathway-run`:** the `edit-task` screen (Edit Task in [pathway-screens.md](pathway-screens.md)).
-- **Outcomes:** `Record task not found` when the record has no task from that template (this fails the run, on the headless runner too); `Only the task creator can edit this task`; `Only the task creator can change who this task is assigned to`.
+- **Outcomes:** `Record task not found` when the record has no task from that template (this fails the run, on the headless runner too); `Only the task creator, an admin or a user who can edit this record can edit this task`; `Only the task creator, an admin or a user who can edit this record can change who this task is assigned to`.
 
 ### Complete Task (`complete_task`)
 

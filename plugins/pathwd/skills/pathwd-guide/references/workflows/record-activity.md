@@ -302,8 +302,8 @@ Like a task's **Edit** button, on an open task:
   [--title ...] [--assign-to ...] [--due ...] [--notes ...] [--can-be-skipped yes|no] ...
 ```
 
-- The task's **creator or an admin** can change every option.
-- **Anyone else** can only change the assignee (`--assign-to`), and only when the task is set to "Can Be Assigned By Other Users". Otherwise the edit is refused. Say so in plain words ("only Maria, who created it, or an admin can change its due date").
+- The task's **creator, an admin or anyone who can edit the record** (edit permission on its business object) can change every option.
+- **Anyone else** can only change the assignee (`--assign-to`), and only when the task is set to "Can Be Assigned By Other Users". Otherwise the edit is refused. Say so in plain words ("only Maria, who created it, an admin or someone who can edit this job can change its due date").
 - Pass only what changes; everything else stays as it is. `--due none` clears the due date, and `--assign-to none` unassigns it.
 
 #### Assigning a Task

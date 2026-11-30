@@ -53,7 +53,9 @@ Tags limit which records each user sees, everywhere in PATH at once: a record is
 
 ## Tasks
 
-A task's own settings decide who may act on it: **Only Assignee Can Finish** (only the assignee, its creator or an Admin completes it), **Can Be Skipped** (it can be cancelled), **Can Be Assigned By Other Users** (anyone may change the assignee, not only its creator or an Admin) and **Edit Permission Required To Finish** (users who can't edit the record can't complete or cancel it).
+Anyone who can edit a record (edit permission on its business object) can edit every open task on it, as can the task's creator and Admins. Every edit is recorded in the record's History under Tasks.
+
+A task's own settings decide who may act on it: **Only Assignee Can Finish** (only the assignee, its creator or an Admin completes it), **Can Be Skipped** (it can be cancelled), **Can Be Assigned By Other Users** (anyone may change the assignee, not only its creator, an Admin or someone who can edit the record) and **Edit Permission Required To Finish** (users who can't edit the record can't complete or cancel it).
 
 ## Impersonate
 

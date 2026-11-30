@@ -100,4 +100,4 @@ Reference files:
 
 ## Docs version
 
-These skills carry PATH docs version `16bbffc692e1`. The connector reports the version it serves in its session context; when the two differ, `path_docs` has the newer text ([docs-version.md](references/docs-version.md)).
+These skills carry PATH docs version `b25405dbad41`. The connector reports the version it serves in its session context; when the two differ, `path_docs` has the newer text ([docs-version.md](references/docs-version.md)).

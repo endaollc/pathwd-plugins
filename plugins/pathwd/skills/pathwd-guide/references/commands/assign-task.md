@@ -36,7 +36,7 @@ assign-task --record-id 6a974f2da374375d4c083653 --task-id 41255 --user-id 8
 
 - `--user` takes the user's name as `list-users` shows it (or their email or id); a name two users share is refused, asking for the email. `--user-id` takes an id. To unassign, use `edit-task --assign-to none`.
 - `--task-id` is the task's id from `list-record-tasks` or `get-record` (its open tasks), not its template's id.
-- Who may reassign: the task's creator or an Admin always; anyone else when the task is set to "Can Be Assigned By Other Users".
+- Who may reassign: the task's creator, an Admin or anyone who can edit the record (while the task is open) always; anyone else when the task is set to "Can Be Assigned By Other Users".
 - Reassigning doesn't change the task's other settings, due date or pathway.
 
 **Output:** one line, `Assigned task 47691 "Schedule the service visit" on record 6ab15867998ea2c27b374a34 to Jane Smith`. `--quiet`: the task id.

@@ -2,7 +2,7 @@
 
 Work with your PATHwd account from Claude, ChatGPT and Codex: find, create and update records, read and add messages, notes, files and emails, browse and build folders and reports, run pathways, manage tasks, notifications and calendars, and read record history. The assistant always works with your own PATH access, so it can only see and change what you can in the PATH web app.
 
-Version 1.0.6.
+Version 1.0.7.
 
 ## What's in the plugin
 
@@ -13,7 +13,7 @@ Version 1.0.6.
   - **pathwd-history**: what changed on a record, and why a record is or isn't in a milestone.
   - **pathwd-pathways**: pathways, pathway runs and their screens.
 
-The skills carry PATH docs version `16bbffc692e1`. The connector serves the same documentation through its `path_docs` tool and reports its own docs version; when PATH's docs change before the next plugin release, `path_docs` has the newer text.
+The skills carry PATH docs version `b25405dbad41`. The connector serves the same documentation through its `path_docs` tool and reports its own docs version; when PATH's docs change before the next plugin release, `path_docs` has the newer text.
 
 ## What you need
 
@@ -60,11 +60,12 @@ Then start `codex`, type `/plugins`, open the **pathwd** marketplace tab and ins
 
 ### ChatGPT
 
-Until PATHwd is listed in ChatGPT's apps directory, add the connector on its own. Custom connectors need ChatGPT's developer mode, on plans that offer it:
+Until PATHwd is listed in ChatGPT's plugin directory, add the connector as a custom plugin, on plans that offer it:
 
-1. Open **Settings → Apps & Connectors → Advanced settings** and turn on **Developer mode**.
-2. Choose **Create**. Name it **PATHwd**, enter the URL `https://mcp.pathwd.app/mcp` and choose **OAuth** for authentication.
-3. Sign in to PATHwd and choose **Allow**, then start a new chat.
+1. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), choose **+** and then **Add custom MCP server**.
+2. Name it **PATHwd**, enter the server URL `https://mcp.pathwd.app/mcp` and choose **OAuth** for authentication.
+3. Confirm with **I understand and want to continue**, choose **Create as a plugin**, then install it.
+4. Sign in to PATHwd and choose **Allow**. In a chat, type **@** and pick **PATHwd**.
 
 ## Sign in
 

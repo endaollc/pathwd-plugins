@@ -1,7 +1,7 @@
 {
   "name": "pathwd",
   "displayName": "PATHwd",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Work with your PATHwd account: records, folders, reports, pathways, tasks, calendars, messages, files and history, through the PATHwd connector with your own access. Includes PATH's documentation as skills.",
   "author": {
     "name": "PATHwd",
@@ -10,7 +10,9 @@
   "homepage": "https://pathwd.app",
   "repository": "https://github.com/endaollc/pathwd-plugins",
   "privacyPolicyUrl": "https://www.pathwd.com/privacy-policy",
-  "icon": "./assets/icon.png",
+  "supportUrl": "https://pathwd.com/mcp-docs/support",
+  "documentationUrl": "https://pathwd.com/mcp-docs",
+  "termsOfServiceUrl": "https://www.pathwd.com/terms-of-use",
   "keywords": [
     "path",
     "pathwd",

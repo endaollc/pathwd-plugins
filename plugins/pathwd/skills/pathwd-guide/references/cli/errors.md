@@ -136,7 +136,7 @@ Every reason the CLI gives:
 | `none of their roles has the Delete Files permission` |
 | `none of their roles has the User Admin (or Admin) permission` |
 | `only Admins and Calendar Admins create calendars and calendar groups` |
-| `only its creator or an admin can change its other options` |
+| `only its creator, an admin or a user who can edit this record can change its other options` |
 | `only the …'s owner or an Admin / Calendar Admin can manage … "…"` |
 | `only the message's author can change it` |
 | `only the note's author can edit or delete it` |
