@@ -178,7 +178,7 @@ The result lists the new files. If a path is wrong the command stops before uplo
   --record-file "Revised Quote.pdf" --preview
 ```
 
-- `--to`, `--cc`, `--bcc`: comma-separated addresses (`name@example.com` or `"Name <name@example.com>"`). To, Subject and Body are required.
+- `--to`, `--cc`, `--bcc`: comma-separated addresses (`name@example.com` or `"Name <name@example.com>"`). To, Subject and Body are required. A person's email address is the Email field of their People record, found by name with `find-records --bo-name People --logic 'CONTAINS([Person Name], "<name>")'` when the user can view People, as in the web app.
 - `--body` is HTML or plain text (each line becomes a paragraph); `--body-file <path>` reads it from a file.
 - `--record-file` attaches files already on the record: a record file id (the `id` column of `list-record-files`), the stored file's UUID, or the file name (comma-separated). `--file <paths...>` uploads files and attaches them (they're stored on the record as Email Attachment); a file from the user's computer gets its path the same way as for `upload-record-file`.
 - `--preview` shows exactly what would be sent (from, recipients, subject, body with the signature, attachments) and sends nothing.

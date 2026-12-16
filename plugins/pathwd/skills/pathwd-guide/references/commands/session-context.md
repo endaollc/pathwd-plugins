@@ -13,7 +13,9 @@ dashboard with their context, and your process context (guidance for your roles
 on the business objects you can view or edit). The account, dashboard pathways
 and process context are also given automatically at sign-in, on use-account and
 before the first command of every session; the roles only here. Run it to
-reload them, e.g. after your context was compacted
+reload them, e.g. after your context was compacted. A person's email address is
+the Email field of their People record, found by name with find-records
+--bo-name People when you can view People, as in the web app
 
 Options:
 ```
@@ -33,7 +35,7 @@ session-context
 session-context --account 1668
 ```
 
-- The first command of every session, and `use-account`, already give the session context without the roles; this command prints it in full, the roles included. The roles and who holds each are for deciding who is responsible for something, e.g. before assigning, routing or notifying work, and answer who works here; no other command's output lists the account's people (`list-users`, for Admins and User Admins, lists them by user). Run it when the context is no longer in view (after a context compaction, in a long conversation), when the user asks who works here or who handles something, or before planning work in an account.
+- The first command of every session, and `use-account`, already give the session context without the roles; this command prints it in full, the roles included. The roles and who holds each are for deciding who is responsible for something, e.g. before assigning, routing or notifying work, and answer who works here; no other command's output lists the account's people (`list-users`, for Admins and User Admins, lists them by user). Run it when the context is no longer in view (after a context compaction, in a long conversation), when the user asks who works here or who handles something, or before planning work in an account. A person's email address is the Email field of their People record, found by name with `find-records --bo-name People --logic 'CONTAINS([Person Name], "<name>")'` when the user can view People, as in the web app.
 - It is always printed in full, whatever was shown before. Other commands show each piece of designer context (a business object's, a field's, a pathway's) once per session and leave it out after that; `--with-context` on those commands repeats it.
 - `--account` reads another account's session context for this call only; the saved account doesn't change (`use-account` changes it).
 
@@ -76,4 +78,4 @@ Process context (0):
 
 **Related:** `use-account`, `list-accounts`, `get-account` (the account part alone), `list-users`, `pathway-run available`.
 
-Related commands: [`list-accounts`](list-accounts.md), [`use-account`](use-account.md), [`get-account`](get-account.md), [`get-profile`](get-profile.md), [`get-notification-settings`](get-notification-settings.md), [`list-users`](list-users.md), [`list-roles`](list-roles.md), [`web-link`](web-link.md), [`clear-cache`](clear-cache.md).
+Related commands: [`list-accounts`](list-accounts.md), [`use-account`](use-account.md), [`get-account`](get-account.md), [`get-profile`](get-profile.md), [`get-notification-settings`](get-notification-settings.md), [`list-users`](list-users.md), [`list-roles`](list-roles.md), [`web-link`](web-link.md), [`clear-cache`](clear-cache.md), [`find-records`](../../../pathwd-find-records/references/commands/find-records.md).
