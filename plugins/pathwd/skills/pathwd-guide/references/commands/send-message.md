@@ -38,7 +38,7 @@ send-message --record-id 6aad6bfbd7f23b3a293e4aa7 --message "Measurements are in
 
 **Common errors**
 
-- `No user "X" in this account (give their name as list-users shows it, their email or their id)`: check the spelling with `list-users` (or the session context's users).
+- `No user "X" in this account (give their name as list-users shows it, their email or their id)`: check the spelling with `list-users` (or the names `session-context` lists under each role).
 - `"X" is the name of 2 users in this account; give that user's email address instead.`: ask the user which person they mean.
 - `<name> is deactivated`: a deactivated user can't be mentioned.
 - `<user> can't post a message on record … — they don't have View permission on <business object>, as in the web app.`

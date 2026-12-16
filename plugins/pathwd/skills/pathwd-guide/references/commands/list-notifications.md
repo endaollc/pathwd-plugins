@@ -9,7 +9,7 @@ List notifications
 
 Options:
   --page <n>      Page number (default: "1")
-  --per-page <n>  Items per page (default: "15")
+  --per-page <n>  Items per page (at most 100) (default: "15")
   --unread        Only show unread notifications
 ```
 

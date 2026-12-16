@@ -25,7 +25,16 @@ Options:
                         Appointments tab)
   --sources <list>      Only these origins, comma-separated: standalone,
                         record_appointment, provider
-  --search <text>       Search events by text instead of listing a window
+  --search <text>       Search instead of listing a window, as the calendar's
+                        Search does: the appointments of records matching the
+                        text (global search over the business objects that hold
+                        appointment fields), plus events whose own title,
+                        location or participants contain it. The text is
+                        matched whole, not split into words.
+                        --start-date/--end-date narrow it to a date range
+  --sort <order>        Search result order: relevance (best match first, the
+                        default), date_desc, date_asc, calendar (by calendar
+                        name), title
   --page <n>            Page number (search only) (default: "1")
   --per-page <n>        Items per page (search only) (default: "25")
 ```
@@ -80,4 +89,4 @@ id                       | when                                | calendar       
 
 **Related:** `get-calendar-event`, `list-calendars`, `create-calendar-event`, `set-appointment`, `list-appointment-fields`.
 
-Related commands: [`list-calendars`](list-calendars.md), [`get-calendar`](get-calendar.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`get-calendar-event`](get-calendar-event.md).
+Related commands: [`list-calendars`](list-calendars.md), [`get-calendar`](get-calendar.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`get-calendar-event`](get-calendar-event.md), [`get-calendar-visibility`](get-calendar-visibility.md).

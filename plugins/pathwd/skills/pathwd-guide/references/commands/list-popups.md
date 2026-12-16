@@ -10,7 +10,7 @@ List your popup notifications (the in-app popups)
 Options:
   --unread        Only unread popups
   --page <n>      Page number (default: "1")
-  --per-page <n>  Items per page (default: "25")
+  --per-page <n>  Items per page (at most 100) (default: "25")
 ```
 
 ## Notes

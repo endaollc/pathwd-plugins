@@ -155,6 +155,30 @@ Not sure a function or form exists? For a search, run it with `find-records … 
 
 `get-filter` prints `UNSUPPORTED("...")` for a stored rule the language cannot express; `set-filter` rejects that text, so leave such filters to PATH's Designer (or rewrite the rule).
 
+**Task rules** (folders, reports, find-records)
+
+Task rules test the tasks on a record. They work in **folder filters, report filters and find-records** only, and only on accounts where task reporting is on (elsewhere the formula is refused with a message saying so). With `parse-filter`, pass `--allow-tasks` (or `--report`).
+
+- `[Tasks.<task>.<DataPoint>]` is compared like a field: `[Tasks.Measure.Status] = "Open"`, `[Tasks.Measure.AssignedTo] = CURRENTUSER()`, `INTHELAST([Tasks.Measure.CompletedOn], DAYS(7))`, `[Tasks.Measure.Overdue] = TRUE`.
+- `<task>` is the task's name, `#<id>` for its id, or `AnyTask` for any task on the record (tasks added by hand included): `[Tasks.AnyTask.Status] = "Open"`.
+- `HASTASK("<task>")` / `NOTHASTASK("<task>")`: the record has / has never had the task, in any status. One task per call.
+- Through a relationship, prefix its name: `[Customer.Tasks.Follow Up.Status] = "Open"`, `HASTASK("Customer.Follow Up")`.
+- Data points: `Status` (`"Open"`, `"Completed"`, `"Cancelled"`, or `"Finished"` = completed or cancelled); users `AssignedTo`, `CreatedBy`, `CompletedBy`, `CancelledBy`, `FinishedBy` (`CURRENTUSER()`, a user's full name in quotes, or a user id; `ISEMPTY([Tasks.Measure.AssignedTo])` = unassigned); dates `CreatedOn`, `DueOn`, `CompletedOn`, `CancelledOn`, `FinishedOn` (every date function); `Overdue` (`TRUE` / `FALSE`: open and past its due date); text `Notes`, and `TaskName` (for `AnyTask`).
+- A record can hold several copies of a task. A positive rule (`=`, `ISANYOF`, `CONTAINS`, a date check) matches when **some** copy matches; a negative rule (`!=`, `ISNOTANYOF`, `NOTCONTAINS`, `ISEMPTY`) matches when **no** copy does. Rules about the same task joined by `AND` at one level must all hold on the **same** copy: `[Tasks.Measure.Status] = "Open" AND [Tasks.Measure.AssignedTo] = CURRENTUSER()` is "an open Measure task assigned to me".
+- Two tasks with the same name on one business object, or a relationship named "Tasks", are refused with how to write each (`[Tasks.#5842.Status]`).
+- In a report's formulas (`create-report` `CALC(…)`, `create-custom-field --expression`) the same name is a **value**: `[Tasks.Measure.CompletedOn]` is the most recent copy's, `FIRST([Tasks.Measure.CompletedOn])` the first copy's, `[Customer.Tasks.Follow Up.Status]` a linked record's. Report formulas only: a field's formula (Calculation, Manual Format) and a business object's email identifier refuse task values.
+
+**In a Tasks report**
+
+A Tasks report has one row per task, across every business object, and no business object of its own. Its filter (`get-filter` / `set-filter report <id>`, `parse-filter --tasks-report` or `--report-id <id>`) names two kinds of values:
+
+- The row's own task, by data point name alone: `[Status] = "Open"`, `[AssignedTo] = CURRENTUSER()`, `INTHELAST([CompletedOn], DAYS(7))`, `[Overdue] = TRUE`, `[Status] = ?`. The data points and values are the task rules' (above), plus three only a Tasks report has: `[Task]`, the task template, written `"<BO>: <task>"` (`[Task] = "Job: Measure"`, `ISANYOF([Task], "Job: Measure", "Service: Visit")`; `ISEMPTY([Task])` = a task added by hand); `[BO]`, the business object, by its singular name (`[BO] = "Job"`); `[Identifier]`, the record's identifier, as text (`CONTAINS([Identifier], "Smith")`). A rule about the row's task is about that one task: no "some copy" / "no copy".
+- A value of the task's record, through its business object's singular name first: `[Job.Department] = "Retail"`, `[Job.Customer.Customer Name] = "Smith"`, `INMILESTONE("Job.Won")`, `HASSTEP("Job.Measure Scheduled")`, `[Job.Tasks.Install.Status] = "Completed"`, `HASTASK("Job.Install")`, `NOMILESTONES("Job")`. Such a rule is false on rows of any other business object, whatever the operator, so `[Job.Department] != "Retail"` also drops every Service row. One rule names one business object.
+- `#<id>` stands in for a business object or task template whose name is ambiguous or not plain: `[#5050.Department]`, `[Task] = "#5842"`. A business object named like a data point (`Status`, `Task`, …) is always written by id.
+- Not here: `[Tasks.<task>.<DataPoint>]` and `HASTASK("<task>")` without a business object (write `[Job.Tasks.Measure.Status]`, or `[Status]` for the row's own task).
+- Custom Calculation operands follow the same names: `[CompletedOn] - [CreatedOn]`, `[Job.Amount] * 2`, `[Job.Tasks.Install.CompletedOn]`, `FIRST([Job.Tasks.Install.CompletedOn])`. A Tasks report row has no milestone / step entry dates of its own, so its formulas don't take `MILESTONEFIRSTENTERED(…)` and the like.
+- A new Tasks report is made with `create-report --type tasks --columns '…' --logic '<formula>'` (no `--bo-name`; the [`cli-reports-skill` workflow](workflows/reports.md), "Tasks reports").
+
 ## Examples
 
 ```

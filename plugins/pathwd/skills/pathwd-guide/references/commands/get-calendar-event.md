@@ -57,4 +57,4 @@ created: 2026-10-29 12:49 by Todd Demo
 
 **Related:** `list-calendar-events`, `update-calendar-event`, `delete-calendar-event`, `set-appointment`, `get-calendar`.
 
-Related commands: [`list-calendars`](list-calendars.md), [`get-calendar`](get-calendar.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`list-calendar-events`](list-calendar-events.md).
+Related commands: [`list-calendars`](list-calendars.md), [`get-calendar`](get-calendar.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`list-calendar-events`](list-calendar-events.md), [`get-calendar-visibility`](get-calendar-visibility.md).

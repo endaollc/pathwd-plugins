@@ -14,4 +14,4 @@ Options:
   --unpin          Unpin instead
 ```
 
-Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`update-notification-settings`](update-notification-settings.md), [`update-profile`](update-profile.md).
+Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`update-notification-settings`](update-notification-settings.md), [`update-profile`](update-profile.md), [`update-calendar-visibility`](update-calendar-visibility.md).

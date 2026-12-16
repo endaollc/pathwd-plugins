@@ -16,8 +16,9 @@ Terms that PATH commands, their output and the other guides use, A to Z, each wi
 - **Calendar group**: a named set of calendars viewed together, with its own owner and sharing; sharing it doesn't share the calendars in it.
 - **Child account**: an account that inherits its parent account's design, with its own members, records and calendars; the parent's shared folders and reports show in it read-only. → `permissions.md`
 - **Context**: the designers' own description of what something is for (the account, a business object, a field, a pathway, a folder, a report, …). → main page
-- **Create Folders / Create Reports**: business object permissions to make folders or reports on it. → `permissions.md`
+- **Create Folders / Create Reports**: business object permissions to make folders or reports on it. Create Reports on any business object also allows creating dashboards. → `permissions.md`
 - **Custom Field**: a calculation a report defines for its filter only (not shown as a column): a formula over the record's fields, or the time between two dates. → the [`cli-reports-skill` workflow](../../../pathwd-find-records/references/workflows/reports.md)
+- **Dashboard (a built one)**: a page a user builds from rows of panels, each panel with optional tabs, listed under Dashboards in the side menu; shared like a report (owner, View, Edit, Delete). Only in accounts with Dashboards turned on. Not the same as the home **Dashboard** page, where the Feed, tasks and dashboard pathways are. → the [`path-cli` guide](../commands.md)
 - **Delete Files / Delete Records**: account-wide permissions to delete record files, and to archive records on any business object. → `permissions.md`
 - **Designer**: PATH's set-up area, and the permission to open it. Changing business objects, fields, workflow, pathways, actions, templates, settings, users and roles is Designer work. → `permissions.md`
 - **Entry date**: when a record first (or last) entered a milestone or had a workflow step, used in folders, reports and formulas ("won in the last 30 days"). → `workflow.md`
@@ -33,7 +34,7 @@ Terms that PATH commands, their output and the other guides use, A to Z, each wi
 - **List Loop**: a pathway step that repeats steps for each linked record. → `pathways.md`
 - **Medium**: a channel a notification can reach the user by: the Feed, a popup in the app, email, text message, or the mobile app. Notification settings turn each on or off per kind of notification. → the [`cli-tasks-notifications` workflow](../workflows/tasks-notifications.md)
 - **Notes field**: a field that holds a running list of dated notes, each with its author, added with the field's Add Note button (not typed over like other fields). → the [`cli-record-activity` workflow](../workflows/record-activity.md)
-- **Owner**: the user who owns a report, calendar or calendar group (its creator unless handed over); the owner manages its sharing. → `permissions.md`
+- **Owner**: the user who owns a report, dashboard, calendar or calendar group (its creator unless handed over); the owner manages its sharing. → `permissions.md`
 - **Popup**: an in-app notification that pops up for the user, separate from the Feed list.
 - **Process context**: the designers' guidance for a role on a business object, given at the start of a session. → main page
 - **Quick search**: the web app's search box: matches a record's quick-search text (name, number and the fields the designer chose), one page at a time.

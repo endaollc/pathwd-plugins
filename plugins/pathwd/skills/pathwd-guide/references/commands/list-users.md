@@ -46,9 +46,9 @@ The same in every format:
 
 **Common errors**
 
-- `<user> can't list the users — the web's Users page needs Admin or User Admin, as in the web app.`: the user isn't an Admin or User Admin. Their session context still names the account's active users.
+- `<user> can't list the users — the web's Users page needs Admin or User Admin, as in the web app.`: the user isn't an Admin or User Admin. `session-context` still lists the account's roles with the names of the active members who hold each.
 - `<user> can't list the inactive users — the web's Users page needs Admin or User Admin, as in the web app.` (`--include-inactive`).
 
-**Related:** `session-context` (the users and their roles, given at the start of a session), `list-roles`, `assign-task`, `create-task`, `share-calendar`. Why a user can or can't see something: the [`path-cli` guide](../commands.md)'s [access-and-visibility.md](../cli/access-and-visibility.md).
+**Related:** `session-context` (each role with the names of the members who hold it), `list-roles`, `assign-task`, `create-task`, `share-calendar`. Why a user can or can't see something: the [`path-cli` guide](../commands.md)'s [access-and-visibility.md](../cli/access-and-visibility.md).
 
 Related commands: [`list-accounts`](list-accounts.md), [`use-account`](use-account.md), [`get-account`](get-account.md), [`session-context`](session-context.md), [`get-profile`](get-profile.md), [`get-notification-settings`](get-notification-settings.md), [`list-roles`](list-roles.md), [`web-link`](web-link.md), [`clear-cache`](clear-cache.md), [`assign-task`](assign-task.md), [`create-task`](create-task.md), [`share-calendar`](share-calendar.md).

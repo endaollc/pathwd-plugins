@@ -18,8 +18,8 @@ Options:
   --expression <formula>                 New calculation
   --from <source>                        New Time Between start
   --to <source>                          New Time Between end
-  --from-occurrence <first|most_recent>  For milestone/step sources: first | most_recent (default most_recent)
-  --to-occurrence <first|most_recent>    For milestone/step sources: first | most_recent (default most_recent)
+  --from-occurrence <first|most_recent>  For milestone/step/task sources: first | most_recent (default most_recent)
+  --to-occurrence <first|most_recent>    For milestone/step/task sources: first | most_recent (default most_recent)
   --context <text>                       New context for the Custom Field ("" clears it)
   --context-file <path>                  Read the new context from a text or markdown file (instead of --context)
 ```
@@ -42,6 +42,7 @@ update-custom-field 3830 82b5248e-7cb5-45cf-aaaa-a9d39278d1a1 --context ""
 - A new `--name` must differ from the report's other computed columns and Custom Fields; the filter then shows `CUSTOMFIELD("<new name>")`.
 - `--context ""` clears the context.
 - Only Custom Fields: a shown column's context is set with `update-report --data` (`column_context`); its definition is changed in the web app (the report's Edit).
+- Works on a Tasks report's Custom Fields too, with the Tasks-report names (`create-custom-field`).
 - Needs Edit on the report.
 
 **Output:** `Updated Custom Field "Days to Ship" on report 3830`.
@@ -56,4 +57,4 @@ update-custom-field 3830 82b5248e-7cb5-45cf-aaaa-a9d39278d1a1 --context ""
 
 **Related:** `get-report`, `create-custom-field`, `delete-custom-field`, `set-filter report <id>`, `update-report`.
 
-Related commands: [`create-folder`](create-folder.md), [`update-folder`](update-folder.md), [`create-report`](create-report.md), [`update-report`](update-report.md), [`set-filter`](set-filter.md), [`create-folder-sticker`](create-folder-sticker.md), [`update-folder-sticker`](update-folder-sticker.md), [`hide-folder-sticker`](hide-folder-sticker.md), [`show-folder-sticker`](show-folder-sticker.md), [`create-custom-field`](create-custom-field.md), [`delete-folder-sticker`](delete-folder-sticker.md), [`reset-folder-stickers`](reset-folder-stickers.md), [`delete-custom-field`](delete-custom-field.md).
+Related commands: [`create-folder`](create-folder.md), [`update-folder`](update-folder.md), [`create-report`](create-report.md), [`update-report`](update-report.md), [`create-dashboard`](create-dashboard.md), [`update-dashboard`](update-dashboard.md), [`update-dashboard-panel`](update-dashboard-panel.md), [`add-dashboard-widget`](add-dashboard-widget.md), [`update-dashboard-widget`](update-dashboard-widget.md), [`move-dashboard-widget`](move-dashboard-widget.md), [`add-dashboard-data-source`](add-dashboard-data-source.md), [`update-dashboard-data-source`](update-dashboard-data-source.md), [`set-filter`](set-filter.md), [`create-folder-sticker`](create-folder-sticker.md), [`update-folder-sticker`](update-folder-sticker.md), [`hide-folder-sticker`](hide-folder-sticker.md), [`show-folder-sticker`](show-folder-sticker.md), [`create-custom-field`](create-custom-field.md), [`delete-folder-sticker`](delete-folder-sticker.md), [`reset-folder-stickers`](reset-folder-stickers.md), [`delete-custom-field`](delete-custom-field.md), [`delete-dashboard`](delete-dashboard.md), [`remove-dashboard-widget`](remove-dashboard-widget.md), [`remove-dashboard-data-source`](remove-dashboard-data-source.md).

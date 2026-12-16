@@ -70,4 +70,4 @@ Sticker context:
 
 **Related:** `list-records` (a folder's records), `get-filter folder <id>`, `create-folder`, `update-folder`, `set-filter folder <id>`, `create-folder-sticker`, `web-link folder <id>`.
 
-Related commands: [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md).
+Related commands: [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).

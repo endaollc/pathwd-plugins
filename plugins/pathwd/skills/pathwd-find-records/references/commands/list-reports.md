@@ -5,9 +5,10 @@ Runs with: path_folders_reports(command: "list-reports", args: "<flags>") (read-
 ```
 Usage: list-reports [options]
 
-List the reports the user can open: id, business object, grouped, name. Under
-the table: each report's context (what it is for, how to read it; once per
-session like all context). get-report <id> shows a report's columns and filter;
+List the reports the user can open: id, business object ("Tasks" for a Tasks
+report: one row per task across business objects), grouped, name. Under the
+table: each report's context (what it is for, how to read it; once per session
+like all context). get-report <id> shows a report's columns and filter;
 run-report --report-id <id> its rows
 
 Options:
@@ -45,10 +46,10 @@ Report context:
   ZZ Report Info Check (6041): Live check report. Not real data.
 ```
 
-- Columns to read: `id` (what `run-report --report-id`, `get-report` and `update-report` take), `bo` (the business object's name), `grouped` (`yes` for a grouped report; blank is a detail report), `name`.
+- Columns to read: `id` (what `run-report --report-id`, `get-report` and `update-report` take), `bo` (the business object's name; `Tasks` for a Tasks report, one row per task across business objects), `grouped` (`yes` for a grouped report; blank is a detail report), `name`.
 - Context: the report's own (what it is for, how to read it), once per session.
 - A report's columns, Custom Fields and filter: `get-report <id>`. One page (`--page`): `[50 of 77 reports — --page 2 for more]`.
 
 **Related:** `get-report` (columns, Custom Fields, filter as a formula), `run-report`, `create-report`, `update-report`, `web-link report <id>`.
 
-Related commands: [`list-folders`](list-folders.md), [`get-report`](get-report.md), [`run-report`](run-report.md).
+Related commands: [`list-folders`](list-folders.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).

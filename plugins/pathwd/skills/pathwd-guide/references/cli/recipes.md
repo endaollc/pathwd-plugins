@@ -241,7 +241,7 @@ assign-task --record-id 6a9056455ff33756afba5084 --task-id 9071 --user "Pat Lee"
 create-task --record-id 6a9056455ff33756afba5084 --title "Call the customer" --assign-to "Pat Lee" --due 2026-11-14
 ```
 
-- `list-users` (Admins and User Admins) is a table of names and roles; for anyone else the session context names the users. `assign-task --user`, `create-task --assign-to` and `edit-task --assign-to` take the name as shown there, or an email. A name two users share is refused: ask which person and use their email.
+- `list-users` (Admins and User Admins) is a table of names and roles; for anyone else `session-context` lists each role with the names of the members who hold it. `assign-task --user`, `create-task --assign-to` and `edit-task --assign-to` take the name as shown there, or an email. A name two users share is refused: ask which person and use their email.
 - Whether a task can be reassigned or edited depends on its own settings and who created it ([access-and-visibility.md](access-and-visibility.md)).
 
 Tools: `path_record_activity` (list-record-tasks), `path_account` (list-users), `path_manage_tasks` (assign-task, create-task, edit-task).

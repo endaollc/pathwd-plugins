@@ -39,7 +39,7 @@ list-business-objects --account 1234
 
 **Ids belong to one account.** Record, business object, field, pathway, folder, report, task and workflow step ids all come from the account they were read in; after a switch, an id from the other account is not found there. (A user keeps one user id across accounts.) Look ids up again in the new account. A pathway run stays in the account it started in, whatever account is saved later.
 
-**Output:** the confirmation line, then the session context as text (account and its context, users and roles, dashboard pathways, process context).
+**Output:** the confirmation line, then the session context as text (account and its context, dashboard pathways, process context). The account's roles and who holds each are in `session-context` only.
 
 **Common errors**
 

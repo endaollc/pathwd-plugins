@@ -239,6 +239,8 @@ for an explicit yes, then re-run the same command with `--confirm <code>`.
 | `update-calendar-group <id\|name> [--name --calendars --add-calendars --remove-calendars --all-users]` | Rename / change a group's calendars |
 | `share-calendar-group <id\|name> … --access …` | Share a group |
 | `delete-calendar-group <id\|name> [--confirm <code>]` | Delete a group (asks for confirmation) |
+| `get-calendar-visibility` | Which calendars your Calendar page shows ("My Calendars"), and how much of each group |
+| `update-calendar-visibility [--show …] [--hide …] [--show-group …] [--hide-group …] [--show-all\|--hide-all]` | Show / hide calendars on your Calendar page (groups show / hide all their calendars); `--hide-all --show A,B` = only A and B; `--as-user` for another member (Admins) |
 
 ## Key facts and confirmations
 

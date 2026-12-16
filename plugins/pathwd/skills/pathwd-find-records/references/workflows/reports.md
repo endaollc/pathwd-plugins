@@ -50,6 +50,9 @@ Field names and types and the designers' context decide which fields the filter 
 --account <ID> list-workflow-milestones --bo-name <name>
 --account <ID> list-workflow-steps --bo-name <name>
 
+# Tasks, if the request mentions them (e.g. "when the measure was completed", "who the install is assigned to")
+--account <ID> list-workflow-tasks --bo-name <name>
+
 # Existing reports (avoid a duplicate; names are unique per business object)
 --account <ID> list-reports
 ```
@@ -72,10 +75,11 @@ Map each of the user's words to a real field: "salesperson" might be a field on 
 | `Sell Price` | A field on the report's business object |
 | `Customer.Name` | A field of a linked record (relationship, then field; chains like `Job.Customer.Name` work). Put a name containing a comma in brackets: `[Last, First]` |
 | `milestone:Won`, `step:Send Quote` | The date the record entered that milestone / had that step (`Customer.milestone:Active` for a linked record) |
+| `task:Measure.CompletedOn` | A value of one of the record's tasks: the task's name, then `Status`, `AssignedTo`, `CreatedOn`, `CreatedBy`, `CompletedOn`, `CompletedBy`, `CancelledOn`, `CancelledBy`, `FinishedOn`, `FinishedBy`, `DueOn`, `Overdue`, `Notes` or `TaskName` (`task:Customer.Follow Up.Status` for a linked record's task; `task:#5842.Status` by task id when two tasks share a name). A record can hold several copies of a task: the column reads the most recent one, `occurrence=first` the first. Only on accounts whose tasks are reportable (the CLI says so otherwise) |
 | `milestones` | The record's current milestones (`Customer.milestones` for a linked record's) |
 | `count` | The number of records (per group in a grouped report) |
-| `CALC(<expression>)` | A Custom Calculation, e.g. `CALC([Sell Price] - [Cost])` — the expression language of calculation fields (`[Field]`, `[Relationship.Field]`, `+ - * /`, `IF(…)`, milestone/step entry dates) |
-| `TIMEBETWEEN(<from>, <to>)` | The time between two dates; each end is `today`, `field:<date field>`, `milestone:<name>` or `step:<name>` — on the report's record, or on a linked record with the relationship path in front of the name, like a linked column: `milestone:Order Related PO.Received`, `field:Customer.Customer Since`, `step:Order Related PO.PO Job.Ship` (`Order Related PO.milestone:Received` works too). Linked ends follow one-to-one relationships (multi-hop) and read the first linked record; no linked record = an empty value |
+| `CALC(<expression>)` | A Custom Calculation, e.g. `CALC([Sell Price] - [Cost])` — the expression language of calculation fields (`[Field]`, `[Relationship.Field]`, `+ - * /`, `IF(…)`, milestone/step entry dates, and a task's values: `[Tasks.Measure.CompletedOn]` the most recent copy's, `FIRST([Tasks.Measure.CompletedOn])` the first copy's) |
+| `TIMEBETWEEN(<from>, <to>)` | The time between two dates; each end is `today`, `field:<date field>`, `milestone:<name>`, `step:<name>` or `task:<task>.<date>` (a task's `CreatedOn`, `CompletedOn`, `CancelledOn`, `FinishedOn` or `DueOn`) — on the report's record, or on a linked record with the relationship path in front of the name, like a linked column: `milestone:Order Related PO.Received`, `field:Customer.Customer Since`, `step:Order Related PO.PO Job.Ship` (`Order Related PO.milestone:Received` works too). Linked ends follow one-to-one relationships (multi-hop) and read the first linked record; no linked record = an empty value |
 
 | Option | Meaning |
 |---|---|
@@ -84,8 +88,8 @@ Map each of the user's words to a real field: "salesperson" might be a field on 
 | `group` | A Group column. Dates: `group=day\|week\|month\|quarter\|year`; numbers: `group=<range size>` (e.g. `group=1000`); time spans: `group=1d`, `group=12h`, `group=1d 4:30` |
 | `total`, `average`, `minimum`, `maximum` | A Calculation column — number, currency, percent and time span columns only |
 | `sort=asc` / `sort=desc` | Sort by this column |
-| `occurrence=first\|most_recent` | Milestone / step columns: the first or latest time (default first) |
-| `from-occurrence=…`, `to-occurrence=…` | The same for a TIMEBETWEEN's milestone / step ends (default most_recent) |
+| `occurrence=first\|most_recent` | Milestone / step columns: the first or latest time (default first). Task columns: the first or most recent copy of the task (default most_recent) |
+| `from-occurrence=…`, `to-occurrence=…` | The same for a TIMEBETWEEN's milestone / step / task ends (default most_recent) |
 | `group-expression=<expression>` | CALC only: what its group rows show, with `TOTAL()`, `AVERAGE()`, `MINIMUM()`, `MAXIMUM()`, e.g. `group-expression=TOTAL([Sell Price]) - TOTAL([Cost])` |
 | `currency[=<symbol>]`, `decimals=<n>`, `commas`, `percent` | Number formatting. Without these (or `format=`) a number or date field's column takes the field's own formatting — only set them to differ from it |
 | `format=<date format>` | Date format, e.g. `M/d/yyyy` |
@@ -110,6 +114,7 @@ A CALC whose expression has commas goes in its own `--column '<spec>'` flag (rep
 `--logic '<formula>'` is a Logic Builder formula — load the [`path-logic-formula-syntax` guide](../logic-formula-syntax.md) and follow it rather than guessing. There is no `NOT(...)`: negate a rule with its own negative form (`NOTHASSTEP`, `NOTINMILESTONE`, `ISNOTANYOF`, `NOTCONTAINS`, `!=`; the full table is in the syntax skill). When unsure, check the formula with `parse-filter --report` before creating. Report filters can also use:
 - milestone / step entry dates: `INTHELAST(MILESTONEFIRSTENTERED("Quoting"), DAYS(30))`, `ISTHISMONTH(STEPLASTOCCURRED("Full Quote Sent to Customer"))`
 - `?` for a value the person running the report fills in
+- task rules, on accounts whose tasks are reportable: `[Tasks.Measure.Status] = "Open"`, `HASTASK("Measure")`, `INTHELAST([Tasks.Install.CompletedOn], DAYS(7))`
 - the report's own calculated columns: `COLUMN("Margin") > 1000` (a CALC or TIMEBETWEEN column), and its Custom Fields: `CUSTOMFIELD("Days Open") > DAYS(30)` (time spans compare with `DAYS()`, `HOURS()`…)
 
 The CLI parses the formula and validates it exactly as the Logic Builder does before anything is saved; `--dry-run` shows the parsed filter (`filter: …`).
@@ -181,6 +186,34 @@ Then run the command with `--name` and the sharing options (`--dry-run` prints t
 
 > "Done — I created **Won Jobs This Month by Salesperson** on Jobs (link). It groups this month's won jobs by outside salesperson with the count and total sell; right now it shows 4 salespeople, $182,400 in total. You own it. Want me to share it with anyone?"
 
+## Tasks reports (one row per task)
+
+When the user asks about **tasks themselves** ("open tasks by assignee", "tasks completed last week per person", "overdue tasks on retail jobs"), make a **Tasks report**: `create-report --type tasks`. It has one row per task across every business object and no business object of its own, so there is no `--bo-name`. It exists on accounts whose tasks are reportable (elsewhere: `Tasks reports are not available on this account yet`) and needs Create Reports on at least one business object. When the question is about records ("jobs whose Measure task is open"), stay with a report on the business object and use task columns / task rules.
+
+| Source | Column |
+|---|---|
+| `Status`, `AssignedTo`, `CreatedOn`, `CreatedBy`, `CompletedOn`, `CompletedBy`, `CancelledOn`, `CancelledBy`, `FinishedOn`, `FinishedBy`, `DueOn`, `Overdue`, `Notes`, `TaskName` | A value of the row's own task |
+| `Task`, `BO`, `Identifier` | The task template (`Job: Measure`), the record's business object, the record's identifier |
+| `Job.Department`, `Job.Customer.Customer Name` | A field of the task's record, through its business object's singular name (blank on rows of other business objects) |
+| `milestone:Job.Won`, `step:Job.Send Quote`, `Job.milestones`, `task:Job.Install.Status` | The record's milestone / step dates, current milestones, and another task of the record |
+| `count`, `CALC(<expression>)`, `TIMEBETWEEN(<from>, <to>)` | As on any report. CALC names the row's values and the record's the same way: `CALC([CompletedOn] - [CreatedOn])`, `CALC([Job.Amount] * 2)`. TIMEBETWEEN ends: `today`, `task:<date>` (the row's task: `task:CreatedOn`), `field:Job.<date field>`, `milestone:Job.<name>`, `step:Job.<name>`, `task:Job.<task>.<date>` |
+
+The options are the same (`group`, `group=week` on a task date, `total`, `sort=`, `name=`…); `occurrence=` only applies to `task:Job.<task>.<value>` columns. The filter uses the Tasks-report names (the [`path-logic-formula-syntax` guide](../logic-formula-syntax.md), "In a Tasks report"): `[Status] = "Open"`, `[AssignedTo] = CURRENTUSER()`, `[BO] = "Job"`, `[Task] = "Job: Measure"`, `[Job.Department] = "Retail"`. Check one with `parse-filter --tasks-report --text '<formula>'`.
+
+```
+--account <ID> create-report --type tasks --preview \
+  --columns 'AssignedTo | group | name=Assigned To, count | name=Open Tasks, Identifier, Task, DueOn | sort=asc' \
+  --logic '[Status] = "Open"'
+
+--account <ID> create-report --type tasks --name "Time to Complete by Person - Last 30 Days" \
+  --columns 'CompletedBy | group, count | name=Tasks' \
+  --column 'TIMEBETWEEN(task:CreatedOn, task:CompletedOn) | name=Time To Complete | average' \
+  --logic '[Status] = "Completed" AND INTHELAST([CompletedOn], DAYS(30))' \
+  --context "Tasks completed in the last 30 days, per person, with the average time from creation to completion."
+```
+
+Everything else is the same workflow: preview with the user, context, sharing, `run-report`, `get-report`, `set-filter report <id>`, Custom Fields, `web-link report <id>`. To load names first: `list-business-objects`, `list-workflow-tasks --bo-name <name>` for each business object whose tasks matter, and `list-fields` for the record fields the report shows.
+
 ## CLI Commands Used
 
 | Command | Purpose |
@@ -190,7 +223,8 @@ Then run the command with `--name` and the sharing options (`--dry-run` prints t
 | `parse-filter --bo-name <n> --text '<formula>' --report` | Check a formula on its own |
 | `list-roles`, `list-users` | Who to share with (`--users` takes the names `list-users` shows, or emails) |
 | `create-report --preview` | Run the report as built and show its rows, saving nothing (try it with the user first) |
-| `create-report` | Create the report (`--dry-run` prints the body) |
+| `create-report` | Create the report (`--dry-run` prints the body); `--type tasks` for a Tasks report |
+| `list-workflow-tasks --bo-name <n>` | The task names task columns, task rules and Tasks reports use |
 | `run-report --report-id <id>` | Check its rows |
 | `get-report <id>` | Columns, Custom Fields, filter and context |
 | `set-filter report <id>`, `update-report`, `create-custom-field` / `update-custom-field` / `delete-custom-field` | Fix it |

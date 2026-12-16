@@ -58,6 +58,18 @@ report context: Jobs created in the last 30 days, for testing.
 - `custom fields:` the filter-only Custom Fields (`CUSTOMFIELD("…")`, `[unused]` when no filter rule compares one); `custom fields: (none)` when there are none.
 - `filter:` the report's filter as a formula (`(none)` without one); `user filters:` the rules a person fills in when running it (`run-report --user-filter`).
 - Context lines (the report's and each column's own) show once per session; none prints when there is none.
+- A Tasks report (one row per task, across business objects) shows `Tasks (one row per task)` in place of the business object. A column of the row's own task shows its value, `[task value: Completed On]`; a column of the task's record shows its path from the business object, `[Job.Department]`, `[milestone, Job.Won]`, `[task, Job.Tasks.Install.CompletedOn]`. Time Between endpoints of the row's task print as `task:CreatedOn`, of its record as `field:Job.Sold On`; calculations as `= [CompletedOn] - [CreatedOn]`. The filter uses the Tasks-report names (`path-logic-formula-syntax`, "In a Tasks report").
+
+```
+report 6120 "Open tasks" · Tasks (one row per task) · detail
+columns (column id, name [type unless a field], hidden):
+  41001 Task [task value: Task]
+  41002 Status [task value: Status]
+  41003 Department [Job.Department]
+  41004 Days open [time_between]
+      time between task:CreatedOn and today
+filter: [Status] = "Open" AND [Job.Department] = "Retail"
+```
 
 **Common errors**
 
@@ -66,4 +78,4 @@ report context: Jobs created in the last 30 days, for testing.
 
 **Related:** `run-report`, `get-filter report <id>`, `set-filter report <id>`, `update-report`, `create-custom-field`, `list-reports`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`run-report`](run-report.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).

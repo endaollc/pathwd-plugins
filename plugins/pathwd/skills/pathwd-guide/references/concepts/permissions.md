@@ -30,7 +30,7 @@ Each role sets, per business object:
 | **Edit** | Creating records and changing their fields and links, adding notes. Pathway runs are exempt: a pathway the user may start does its own edits. |
 | **Archive** | Archiving and unarchiving records. |
 | **Create Folders** | Creating folders on the business object. |
-| **Create Reports** | Creating reports on it; the creator owns the report. |
+| **Create Reports** | Creating reports on it; the creator owns the report. Create Reports on any business object also allows creating dashboards. |
 
 Whether a business object appears in the web app's menu (and in quick search) is a separate setting; a viewable business object can be left out of the menu and still be reached through linked records and folders.
 
@@ -48,6 +48,7 @@ Tags limit which records each user sees, everywhere in PATH at once: a record is
 |---|---|
 | **Folder** | View (it is in the user's menu), Edit (change its filter, columns, stickers and context) and Delete, given to roles or users. Folder admins have all. |
 | **Report** | The **owner** (its creator) has everything and shares it with roles or users as View, Edit or Delete. Report admins have all. |
+| **Dashboard** | Like a report: the **owner** (its creator) has everything and shares it as View, Edit or Delete; Admins and Report admins have all. Only in accounts with Dashboards turned on. |
 | **Calendar** | Each calendar has an owner and an **All Users** level (view, edit or none) for everyone it isn't shared with otherwise; roles and users can be given View or Edit. The owner, Admins and Calendar Admins manage it. |
 | **Calendar group** | A named set of calendars with its own owner and sharing; sharing a group never changes access to the calendars in it. |
 

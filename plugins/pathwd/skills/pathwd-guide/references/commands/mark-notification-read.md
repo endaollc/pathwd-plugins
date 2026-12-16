@@ -18,4 +18,4 @@ Options:
 
 - args: `4321`
 
-Related commands: [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-notification-settings`](update-notification-settings.md), [`update-profile`](update-profile.md).
+Related commands: [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-notification-settings`](update-notification-settings.md), [`update-profile`](update-profile.md), [`update-calendar-visibility`](update-calendar-visibility.md).

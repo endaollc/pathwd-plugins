@@ -40,6 +40,7 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--field-id <id>` | `get-field`, `get-record` |
 | `--file-id <id>` | `archive-record-file`, `delete-record-file`, `download-record-file`, `unarchive-record-file`, `update-record-file` |
 | `--folder-id <id>` | `create-folder-sticker`, `delete-folder-sticker`, `hide-folder-sticker`, `list-records`, `pathway-run available`, `pathway-run start`, `reset-folder-stickers`, `show-folder-sticker` and 2 more |
+| `--id <id>` | `add-dashboard-data-source` |
 | `--message-id <id>` | `delete-message`, `update-message` |
 | `--note-id <id>` | `delete-record-note`, `update-record-note` |
 | `--pathway <id>` | `get-filter`, `set-filter` |
@@ -64,7 +65,9 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--as-user <id\|email\|name>` | Map as another account member (admin impersonation session) | `pathway-run map` |
 | `--as-user <id\|email\|name>` | Run as another account member (admin impersonation session) | `pathway-run start` |
 | `--assign-to <user>` | Assignee: an active user's id, email or full name; "none" to unassign | `create-task`, `edit-task` |
+| `--bo <id\|name>` | Business object (required for custom; finds a folder or report by name) | `add-dashboard-data-source` |
 | `--bo <id\|name>` | Business object, to pick a folder or report name that several share | `web-link` |
+| `--bo <id\|name>` | Folder / Report widget: the business object (finds the folder's or report's name there) | `add-dashboard-widget`, `update-dashboard-widget` |
 | `--bo <id\|name>` | Only items on this business object | `list-feed` |
 | `--bo <id\|name>` | Only records of this business object | `feed-records` |
 | `--bo-name <name>` | Business object name | `get-business-object`, `get-field`, `list-field-groups`, `list-fields`, `list-relationships`, `list-workflow-milestones`, `list-workflow-steps`, `list-workflow-tasks` |
@@ -86,6 +89,7 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--folder-name <name>` | Folder name on the business object | `list-records` |
 | `--map-relationship <name-or-id>` | Relationship (name or ID) from this folder's BO to the account's Address BO; sets map_enabled and map_relationship_id | `create-folder` |
 | `--move-events-to <calendar>` | Keep the events: move every one to this calendar (one you can edit); record appointments follow | `delete-calendar` |
+| `--pathway <id\|name>` | User Pathways: show only these dashboard pathways (repeat the flag; replaces the list) | `add-dashboard-widget`, `update-dashboard-widget` |
 | `--pathway-name <name>` | Pathway name (exact, case-insensitive) | `pathway-run map` |
 | `--pathway-name <name>` | Pathway name (resolved to ID) | `execute-pathway`, `pathway-run start` |
 | `--record-file <ids-or-names>` | Attach files already on the record: list-record-files id, file_id or file name, comma-separated (repeatable) | `send-record-email` |

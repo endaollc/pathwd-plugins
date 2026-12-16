@@ -26,8 +26,8 @@ Options:
                         given)
   --page <n>            Folders only: fetch only this single page (disables
                         auto-pagination)
-  --per-page <n>        Folders only: items per page (page size used while
-                        paging) (default: "30")
+  --per-page <n>        Folders only: records per page (read from the server
+                        500 at a time when larger) (default: "30")
   --user-filter <json>  Folders only: Run-time values for the user filters
                         (JSON array). Name a ticked row by "label" (the label
                         viewers see) or "uid" (the "uid:" line under the row in
@@ -57,7 +57,7 @@ list-records --folder-id 20976 --user-filter '[{"label":"Stage","values":["Lead"
 list-records --bo-name Job
 ```
 
-- With a folder: every record in it, as the folder's filter and columns define them (auto-paged 30 at a time; `--page` for one page). `--user-filter` sets the folder's user filters.
+- With a folder: every record in it, as the folder's filter and columns define them (auto-paged 30 at a time; `--page` for one page). `--per-page` sets the page size; a page over 500 is read from the server 500 at a time, with the same records and footer. `--user-filter` sets the folder's user filters.
 - With only `--bo-name` / `--bo-id`: the records of that business object the user viewed recently.
 - A folder given with a business object must belong to it.
 

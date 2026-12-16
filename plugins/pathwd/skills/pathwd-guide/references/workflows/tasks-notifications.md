@@ -114,7 +114,7 @@ does not mark the popup copy, and vice versa.
 | `list-record-tasks --record-id <id>` | List tasks on a specific record |
 | `complete-task --record-id <id> --task-id <id>` | Mark a task as complete |
 | `cancel-task --record-id <id> --task-id <id>` | Cancel (skip) a task |
-| `assign-task --record-id <id> --task-id <id> --user <name\|email>` | Assign a task to a user (the name as `list-users` or the session context shows it) |
+| `assign-task --record-id <id> --task-id <id> --user <name\|email>` | Assign a task to a user (the name as `list-users` or `session-context` shows it) |
 | `create-task --record-id <id> [--template <id\|title> \| --title <t>] [--assign-to …] [--due …] [--notes …]` | Create a task (New Task); `--list-templates` lists the templates offered |
 | `edit-task --record-id <id> --task-id <id> [--title …] [--assign-to …] [--due …] [--notes …] …` | Edit an open task (creator/admin: everything; others: the assignee only, when allowed) |
 | `list-notifications` | List notifications |

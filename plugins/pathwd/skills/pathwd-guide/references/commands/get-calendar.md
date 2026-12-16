@@ -14,4 +14,4 @@ Arguments:
 Options:
 ```
 
-Related commands: [`list-calendars`](list-calendars.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`list-calendar-events`](list-calendar-events.md), [`get-calendar-event`](get-calendar-event.md).
+Related commands: [`list-calendars`](list-calendars.md), [`list-calendar-groups`](list-calendar-groups.md), [`get-calendar-group`](get-calendar-group.md), [`list-calendar-events`](list-calendar-events.md), [`get-calendar-event`](get-calendar-event.md), [`get-calendar-visibility`](get-calendar-visibility.md).

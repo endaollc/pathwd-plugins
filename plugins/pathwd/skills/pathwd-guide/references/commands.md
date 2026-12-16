@@ -80,7 +80,7 @@ Commands run on PATHwd's server, in a private workspace for this connection, so 
 
 ### Deletes are confirmed
 
-`delete-folder-sticker`, `reset-folder-stickers` (when it would delete the folder's own stickers or show hidden ones again), `delete-calendar`, `delete-calendar-group`, `delete-calendar-event`, `clear-appointment` (when the field is set), `delete-record-file`, `delete-message`, `delete-record-note` and `delete-custom-field` ask for confirmation. The first call deletes nothing: it answers `NOT DELETED: this needs confirmation`, says what it would delete and gives a code. Show the user exactly what will be deleted, ask, and only after an explicit yes run the SAME command again with `--confirm <code>`. Never pass `--confirm` without that yes, and never guess a code. The code works only for that exact command, account and user, and expires within 20 minutes. `--dry-run` deletes nothing and needs no code. Archiving and unlinking (`archive-record`, `archive-record-file`, `unlink-record`, `cancel-task`, `share-calendar --access remove`, `update-calendar-group --remove-calendars`, `set-filter --clear`) don't ask either.
+`delete-folder-sticker`, `reset-folder-stickers` (when it would delete the folder's own stickers or show hidden ones again), `delete-calendar`, `delete-calendar-group`, `delete-calendar-event`, `clear-appointment` (when the field is set), `delete-record-file`, `delete-message`, `delete-record-note`, `delete-custom-field` and `delete-dashboard` ask for confirmation. The first call deletes nothing: it answers `NOT DELETED: this needs confirmation`, says what it would delete and gives a code. Show the user exactly what will be deleted, ask, and only after an explicit yes run the SAME command again with `--confirm <code>`. Never pass `--confirm` without that yes, and never guess a code. The code works only for that exact command, account and user, and expires within 20 minutes. `--dry-run` deletes nothing and needs no code. Archiving and unlinking (`archive-record`, `archive-record-file`, `unlink-record`, `cancel-task`, `share-calendar --access remove`, `update-calendar-group --remove-calendars`, `set-filter --clear`) don't ask either.
 
 ### Access: always real-world
 
@@ -97,7 +97,7 @@ What each action needs, why something isn't listed, and how to explain a refusal
 
 Designers can write **context** on the account and on what they set up: business objects, fields (relationship fields too), field groups, relationships, milestones, workflow steps, tasks, stickers, folder stickers, file types, pathways and pathway steps. It is their own description of what the thing is for and how it's meant to be used. Anyone can read it.
 
-- **The session context comes first.** On `use-account` and automatically before the first command of every session (the first after you sign in, too), the CLI gives you the session context: the account (id, name, time zone, country and its Account context, which describes the business), the account's active users with the roles each holds (every member also has All Users; for a child account, its own members), the pathways the user can start from the dashboard with their context, and the user's **process context** (what the designers wrote for the user's roles on the business objects they work with). Read it before acting. It prints before the command's output: `Account: <name> (<id>) · time zone … · country …` with the Account context under it, `Users (<n>; …)` with one `<id>  <name> <email>: <roles>` line each, `Dashboard pathways (<n>)` with their context, and `Process context (<n>)` grouped by business object. It is shown once per session: run **`session-context`** to reload it in full (for example after your context was compacted), or pass `--with-context`. Under `--as-user` it is not reloaded (you keep your own). The result that carries it also gets PATH's core ideas and the list of guides and workflows `path_docs` returns.
+- **The session context comes first.** On `use-account` and automatically before the first command of every session (the first after you sign in, too), the CLI gives you the session context: the account (id, name, time zone, country and its Account context, which describes the business), the pathways the user can start from the dashboard with their context, and the user's **process context** (what the designers wrote for the user's roles on the business objects they work with). Read it before acting. It prints before the command's output: `Account: <name> (<id>) · time zone … · country …` with the Account context under it, a `Roles:` line saying where the roles are, `Dashboard pathways (<n>)` with their context, and `Process context (<n>)` grouped by business object. It is shown once per session: run **`session-context`** to reload it in full (for example after your context was compacted), or pass `--with-context`. **Who holds which role** is only in **`session-context`**: each role with the names of the active members who hold it (names only, no email addresses or user ids; every member also has All Users; for a child account, its own members), for deciding who is responsible for something, e.g. before assigning, routing or notifying work. No other command's output lists the account's people. Under `--as-user` it is not reloaded (you keep your own). The result that carries it also gets PATH's core ideas and the list of guides and workflows `path_docs` returns.
 - **Read an object's context before acting on it.** A `get-*` command prints it as a `context:` line (`get-business-object`, `get-field`, …); a list prints it under the table (`Field context:`, `Folder context:`, … one `<name> (<id>): <context>` line each, only what has context) (`list-fields`, `pathway-run available`, `list-workflow-*`, …).
 - **Folder stickers:** `list-folders` lists each folder's stickers under the table (`<folder id> "<folder>" [Custom]: <folder sticker id> "<name>" (own | inherited <business object sticker id>, hidden)`), then `Sticker context:`. A copy of a business object sticker with no context of its own shows the business object sticker's context; that context isn't the folder's, so never save it into a folder. To change a folder sticker's own context: `update-folder --folder-id <id> --data '{"sticker_context":{"<sticker name or id>":"…"}}'` (`null` clears it, and a copy shows its business object sticker's context again). Folder, folder-sticker, report and report-column context, filters and creation are only in this CLI; the Designer CLI has none of them. **Folder stickers are Standard or Custom** (`custom_stickers`, apart from the columns' `is_custom`): Standard shows the business object's stickers; Custom still shows them (each can be hidden on the folder, and Designer changes keep flowing in) and adds the folder's own. In `list-folders` an inherited sticker reads `inherited <business object sticker id>` (and `hidden` when hidden on the folder); an own sticker reads `own`. Add, change and delete own stickers with `create-folder-sticker` / `update-folder-sticker` / `delete-folder-sticker`, hide or show an inherited one with `hide-folder-sticker` / `show-folder-sticker`, go back to Standard with `reset-folder-stickers` (`delete-folder-sticker`, and a reset that would delete own stickers or show hidden ones again, ask for confirmation first: see **Deletes are confirmed**); a sticker's formula alone: `set-filter folder-sticker <folder id> --sticker <folder sticker id>`. The business object stickers themselves are Designer work (`path-designer create-sticker` / `update-sticker`).
 - **Pathway runs** show the pathway's, the step's and each field's context at the screen where it matters (see the [`cli-pathways` workflow](../../pathwd-pathways/references/workflows/pathways.md)).
@@ -108,6 +108,16 @@ Designers can write **context** on the account and on what they set up: business
 - **Design metadata is fetched once per session.** Business objects, fields, field groups, relationships, milestones, workflow steps and tasks, pathways and their steps, folders, reports, stickers, calendars, users and roles are cached for the session (the same session as context), so repeating a list or lookup costs no request. Records and everything on them (tasks, files, messages, emails, history, notifications, appointments) and account settings are always live. A design change made through either CLI clears the cache, and a name or id that isn't in it is looked up again with fresh data. Changes someone else makes in the web app during the session show up after `clear-cache` (or `--no-cache` on one call).
 - **Context is the designer's intent, not data.** Use it to understand what something is for, what to ask the user and what a sensible answer looks like. Never invent a value from it when the user hasn't decided.
 
+### Big lists: page sizes
+
+PATH sends at most about 10 MB in one reply, so ask for long lists a page at a time.
+
+- `list-records --folder-id`: every record in the folder, fetched 30 per request. Any `--per-page` works: the server sends at most 500 records a request, and the CLI reads a bigger page 500 at a time, so `--page 2 --per-page 1000` still gives records 1001–2000.
+- `find-records`: 25 a page, `--per-page` up to 100 (`--all` pages through every record for you).
+- `run-report`: 50 rows a page (`--per-page`, `--page`). `--all` asks for every row in one reply, which a big report can't fit.
+- **`Response too large`** means the reply would be over that limit. Nothing was changed, and the same command fails again: run it with a smaller `--per-page` (halve it) and `--page 2`, `--page 3` … for the rest, or page instead of `--all`.
+- **`… can be at most N`** (for example `perPage can be at most 500`) means the page size is over that list's limit: use N or less and page through the rest.
+
 ## Commands
 
 Each command's note has its examples, output and errors (see the top of this page). Commands that change data are marked ✎; deletes that ask for a confirmation code are marked ✎✖.
@@ -117,11 +127,12 @@ Each command's note has its examples, output and errors (see the top of this pag
 |---------|-----|
 | `list-accounts` | The accounts the user can open |
 | `use-account <id>` ✎ | Save the default account for this connection and print its session context |
-| `session-context` | The session context in full again: account, users and roles, dashboard pathways, process context |
+| `session-context` | The session context in full: account, each role with the names of the members who hold it (names only), dashboard pathways, process context |
 | `get-account [--account-id <id>]` | One account: name, time zone, country, Account context |
 | `list-users` / `list-roles` | The account's active users: name and role names only (Admin or User Admin; the name is what commands that take a user accept; `--include-inactive` adds inactive users, marked) / roles |
 | `get-profile` / `update-profile` ✎ | The user's name and time zone |
 | `get-notification-settings` / `update-notification-settings` ✎ | Which channels (Feed, popup, email, text, mobile) each kind of notification reaches the user by |
+| `get-calendar-visibility` / `update-calendar-visibility` ✎ | Which calendars the user's Calendar page shows (the "My Calendars" checkboxes, groups included) |
 | `web-link record\|folder\|report <id or name>` | A web-app link |
 | `clear-cache` | Fetch design metadata (business objects, fields, pathways, …) fresh after a change made elsewhere |
 
@@ -186,16 +197,21 @@ Changing any of this is Designer work.
 | `create-calendar` ✎ / `update-calendar` ✎ / `share-calendar` ✎ / `delete-calendar` ✎✖ | Manage calendars (Admin / Calendar Admin, or the owner) |
 | `create-calendar-group` ✎ / `update-calendar-group` ✎ / `share-calendar-group` ✎ / `delete-calendar-group` ✎✖ | Manage calendar groups |
 
-### Folders and reports
+### Folders, reports and dashboards
 | Command | For |
 |---------|-----|
 | `list-folders` / `list-reports` / `get-report <id>` | Folders and reports the user can open, with context; a report's columns, grouping and filter |
 | `run-report --report-id <id>` | A report's rows (50 a page; `--all`), `--user-filter` |
 | `create-folder` ✎ / `update-folder` ✎ | Make a folder (the [`cli-folders-skill` workflow](../../pathwd-find-records/references/workflows/folders.md)) / change its settings or context |
-| `create-report` ✎ / `update-report` ✎ | Make a report, `--preview` first (the [`cli-reports-skill` workflow](../../pathwd-find-records/references/workflows/reports.md)) / change its settings or context |
+| `create-report` ✎ / `update-report` ✎ | Make a report, `--preview` first (the [`cli-reports-skill` workflow](../../pathwd-find-records/references/workflows/reports.md)); `--type tasks` makes a Tasks report, one row per task / change its settings or context |
 | `set-filter folder\|folder-sticker\|report <id>` ✎ | Save a folder's, folder sticker's or report's filter (and user filters) |
 | `create-folder-sticker` ✎ / `update-folder-sticker` ✎ / `hide-folder-sticker` ✎ / `show-folder-sticker` ✎ / `delete-folder-sticker` ✎✖ / `reset-folder-stickers` ✎✖ | A folder's own stickers, and hiding the business object's on it |
 | `create-custom-field` ✎ / `update-custom-field` ✎ / `delete-custom-field` ✎✖ | A report's filter-only Custom Fields |
+| `list-dashboards` / `get-dashboard <id or name>` | Dashboards the user can open; one with its layout, widgets (with their settings) and data sources (filter, groups, values with their keys) as readable lines (`--layout-json`, `--widgets-json`, `--data-sources-json` add the JSON to edit). Only where the account has Dashboards turned on |
+| `create-dashboard` ✎ / `update-dashboard` ✎ / `delete-dashboard` ✎✖ | Make an empty dashboard (you own it) / change its name, context, title, sharing or whole layout, widget list or data-source list (`--layout`, `--widgets`, `--data-sources`, checked against the dashboard rules first) / delete it |
+| `update-dashboard-panel` ✎ | A panel's or tab's title, Show Background (`--no-background`, panels only) and stack direction |
+| `add-dashboard-widget` ✎ / `update-dashboard-widget` ✎ / `move-dashboard-widget` ✎ / `remove-dashboard-widget` ✎ | Add a widget of any type to a panel or tab (`--type`, `--in`) with every Widget Settings option as a flag (`--source`, `--value`, `--show-title`, KPI comparison and sparkline, Goal data type, target or limit, style and pace, Folder / Report item and views, User Pathways `--pathway`, `--set` for the rest) / change one / move it in or between stacks / remove it. A Folder or Report widget reuses a source of its folder or report or makes one named `Folder: <name>` / `Report: <name>`; a KPI or Goal on `count` adds a Count value to a source without one |
+| `add-dashboard-data-source` ✎ / `update-dashboard-data-source` ✎ / `remove-dashboard-data-source` ✎ | Add a Folder, Report (Full / Summary) or Custom source (`--filter` formula, `--include-archived`, `--group`, `--value`) / rename it, change its filter, groups and values (keys stay) / remove one no widget uses |
 
 ### Pathways
 | Command | For |
@@ -237,8 +253,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | `path_find_records` | read | `search`, `find-records`, `list-records`, `get-record`, `list-related-records` |
 | `path_record_activity` | read | `list-record-files`, `list-record-notes`, `list-record-messages`, `list-record-emails`, `list-record-tasks`, `get-history-by-record`, `get-history-session`, `get-event-metadata` |
 | `path_my_work` | read | `list-user-tasks`, `list-notifications`, `list-feed`, `feed-unread-counts`, `feed-records`, `list-popups` |
-| `path_folders_reports` | read | `list-folders`, `list-reports`, `get-report`, `run-report` |
-| `path_calendars` | read | `list-calendars`, `get-calendar`, `list-calendar-groups`, `get-calendar-group`, `list-calendar-events`, `get-calendar-event` |
+| `path_folders_reports` | read | `list-folders`, `list-reports`, `get-report`, `run-report`, `list-dashboards`, `get-dashboard` |
+| `path_calendars` | read | `list-calendars`, `get-calendar`, `list-calendar-groups`, `get-calendar-group`, `list-calendar-events`, `get-calendar-event`, `get-calendar-visibility` |
 | `path_pathways` | read | `pathway-run available`, `pathway-run map`, `pathway-run show`, `pathway-run list`, `pathway-run log` |
 | `path_create_record` | add | `create-record`, `link-record` |
 | `path_add_to_record` | add | `add-record-note`, `upload-record-file`, `send-message` |
@@ -247,19 +263,21 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | `path_update_record` | change | `update-record`, `unarchive-record`, `unarchive-record-file`, `set-appointment`, `update-record-note`, `update-record-file`, `update-message` |
 | `path_run_pathway` | change | `pathway-run start`, `pathway-run submit`, `pathway-run act`, `pathway-run cancel`, `execute-pathway`, `run-step` |
 | `path_manage_tasks` | change | `create-task`, `edit-task`, `assign-task`, `complete-task` |
-| `path_my_settings` | change | `mark-notification-read`, `mark-all-notifications-read`, `pin-notification`, `update-notification-settings`, `update-profile` |
+| `path_my_settings` | change | `mark-notification-read`, `mark-all-notifications-read`, `pin-notification`, `update-notification-settings`, `update-profile`, `update-calendar-visibility` |
 | `path_manage_calendars` | change | `create-calendar`, `update-calendar`, `share-calendar`, `create-calendar-group`, `update-calendar-group`, `share-calendar-group`, `create-calendar-event`, `update-calendar-event` |
-| `path_manage_folders_reports` | change | `create-folder`, `update-folder`, `create-report`, `update-report`, `set-filter`, `create-folder-sticker`, `update-folder-sticker`, `hide-folder-sticker`, `show-folder-sticker`, `create-custom-field`, `update-custom-field` |
+| `path_manage_folders_reports` | change | `create-folder`, `update-folder`, `create-report`, `update-report`, `create-dashboard`, `update-dashboard`, `update-dashboard-panel`, `add-dashboard-widget`, `update-dashboard-widget`, `move-dashboard-widget`, `add-dashboard-data-source`, `update-dashboard-data-source`, `set-filter`, `create-folder-sticker`, `update-folder-sticker`, `hide-folder-sticker`, `show-folder-sticker`, `create-custom-field`, `update-custom-field` |
 | `path_archive_record` | remove | `archive-record`, `unlink-record` |
 | `path_remove_from_record` | remove | `archive-record-file`, `delete-record-file`, `delete-record-note`, `delete-message` |
 | `path_cancel_task` | remove | `cancel-task` |
 | `path_delete_calendar_items` | remove | `delete-calendar`, `delete-calendar-group`, `delete-calendar-event`, `clear-appointment` |
-| `path_delete_folder_report_items` | remove | `delete-folder-sticker`, `reset-folder-stickers`, `delete-custom-field` |
+| `path_delete_folder_report_items` | remove | `delete-folder-sticker`, `reset-folder-stickers`, `delete-custom-field`, `delete-dashboard`, `remove-dashboard-widget`, `remove-dashboard-data-source` |
 
 ## Every command
 
 | Command | Tool | What it does |
 |---------|------|--------------|
+| [`add-dashboard-data-source`](../../pathwd-find-records/references/commands/add-dashboard-data-source.md) | `path_manage_folders_reports` | Add a data source to a dashboard, as the settings' Data Sources → Add New: a Folder, a Report (Full or Summary) or a Custom source (a business object… |
+| [`add-dashboard-widget`](../../pathwd-find-records/references/commands/add-dashboard-widget.md) | `path_manage_folders_reports` | Add a widget to a panel or tab of a dashboard, as the builder's Add Widget: into the empty panel or tab, else at the end of its widget stack… |
 | [`add-record-note`](commands/add-record-note.md) | `path_add_to_record` | Add a note to a record's Notes field, as the field's Add Note button does (posted as you, now) |
 | [`archive-record`](commands/archive-record.md) | `path_archive_record` | Archive a record (or several with --record-ids) via the Archive Record step |
 | [`archive-record-file`](commands/archive-record-file.md) | `path_remove_from_record` | Archive a file on a record |
@@ -271,7 +289,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`create-calendar`](commands/create-calendar.md) | `path_manage_calendars` | Create a calendar (Admins and Calendar Admins, as the web's Add Calendar form) |
 | [`create-calendar-event`](commands/create-calendar-event.md) | `path_manage_calendars` | Create a calendar event (standalone, or a record appointment with --record/--field) |
 | [`create-calendar-group`](commands/create-calendar-group.md) | `path_manage_calendars` | Create a calendar group (Admins and Calendar Admins, as the web's Add Group form) |
-| [`create-custom-field`](../../pathwd-find-records/references/commands/create-custom-field.md) | `path_manage_folders_reports` | Add a filter-only Custom Field to a report: a calculation (--expression, expression syntax) or a Time Between (--from/--to: today \| field:<date field>… |
+| [`create-custom-field`](../../pathwd-find-records/references/commands/create-custom-field.md) | `path_manage_folders_reports` | Add a filter-only Custom Field to a report: a calculation (--expression, expression syntax; task values as [Tasks.<task>.<value>]) or a Time Between… |
+| [`create-dashboard`](../../pathwd-find-records/references/commands/create-dashboard.md) | `path_manage_folders_reports` | Create an empty dashboard (no rows), as the web's + next to Dashboards: an Admin, or anyone with Create Reports on at least one business object |
 | [`create-folder`](../../pathwd-find-records/references/commands/create-folder.md) | `path_manage_folders_reports` | Create a folder with permissions (and its context: --context / --context-file) |
 | [`create-folder-sticker`](../../pathwd-find-records/references/commands/create-folder-sticker.md) | `path_manage_folders_reports` | Add a sticker of the folder's own (shown on its rows when its formula matches), saved the way the folder form saves it |
 | [`create-record`](commands/create-record.md) | `path_create_record` | Create a record on a business object |
@@ -281,6 +300,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`delete-calendar-event`](commands/delete-calendar-event.md) | `path_delete_calendar_items` | Delete a calendar event (clears a record appointment field) |
 | [`delete-calendar-group`](commands/delete-calendar-group.md) | `path_delete_calendar_items` | Delete a calendar group (its calendars and events stay) — the group's owner or an Admin / Calendar Admin |
 | [`delete-custom-field`](../../pathwd-find-records/references/commands/delete-custom-field.md) | `path_delete_folder_report_items` | Remove a report Custom Field |
+| [`delete-dashboard`](../../pathwd-find-records/references/commands/delete-dashboard.md) | `path_delete_folder_report_items` | Delete a dashboard permanently (Delete permission on it; not an inherited one) |
 | [`delete-folder-sticker`](../../pathwd-find-records/references/commands/delete-folder-sticker.md) | `path_delete_folder_report_items` | Delete one of the folder's own stickers (permanent) |
 | [`delete-message`](commands/delete-message.md) | `path_remove_from_record` | Delete a message on a record (your own) |
 | [`delete-record-file`](commands/delete-record-file.md) | `path_remove_from_record` | Delete a file from a record |
@@ -296,6 +316,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`get-calendar`](commands/get-calendar.md) | `path_calendars` | Show a calendar: color, owner, what All Users get, and (for its owner or an Admin / Calendar Admin) who it is shared with |
 | [`get-calendar-event`](commands/get-calendar-event.md) | `path_calendars` | Show one calendar event: title, when (your clock), calendar, the record and appointment field it is on, source (standalone, or the synced provider and… |
 | [`get-calendar-group`](commands/get-calendar-group.md) | `path_calendars` | Show a calendar group: its calendars, owner, what All Users get, and (for its owner or an Admin / Calendar Admin) who it is shared with |
+| [`get-calendar-visibility`](commands/get-calendar-visibility.md) | `path_calendars` | Show which calendars are shown or hidden on your Calendar page ("My Calendars"), and how much of each calendar group is shown |
+| [`get-dashboard`](../../pathwd-find-records/references/commands/get-dashboard.md) | `path_folders_reports` | Show a dashboard: its settings, what you can do with it, its revision, its layout as readable lines (each row's height, each panel's title and width… |
 | [`get-event-metadata`](../../pathwd-history/references/commands/get-event-metadata.md) | `path_record_activity` | Get the metadata (and context) of a single history event (read-only) |
 | [`get-field`](commands/get-field.md) | `path_data_model` | Show one field: type, whether a value is mandatory, whether --data can write it, group, the relationship a linked field comes from, format, default… |
 | [`get-filter`](../../pathwd-find-records/references/commands/get-filter.md) | `path_data_model` | Print a stored Logic Builder filter as formula text (milestone criteria, task criteria, Fork conditions, folder/report/sticker filters, visibility… |
@@ -313,6 +335,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`list-calendar-events`](commands/list-calendar-events.md) | `path_calendars` | List calendar events (all origins) in a date window: id, when (your clock; all-day events as days), calendar, from (the record id of a record… |
 | [`list-calendar-groups`](commands/list-calendar-groups.md) | `path_calendars` | List the calendar groups you can see, with their calendars and owner |
 | [`list-calendars`](commands/list-calendars.md) | `path_calendars` | List calendars: id, name, synced (google / outlook when merged with one), owner. get-calendar <id> shows who it is shared with |
+| [`list-dashboards`](../../pathwd-find-records/references/commands/list-dashboards.md) | `path_folders_reports` | List the dashboards the user can open, by name: id, rows, sharing (inherited from the parent account, or shared with child accounts), access (owner… |
 | [`list-feed`](commands/list-feed.md) | `path_my_work` | List your dashboard Feed (newest first), like the web Feed page |
 | [`list-field-groups`](commands/list-field-groups.md) | `path_data_model` | List a business object's field groups (id, name), then each one's context |
 | [`list-fields`](commands/list-fields.md) | `path_data_model` | List a business object's fields: id, name, type, whether a value is mandatory (req), the relationship a linked field comes from, and selection… |
@@ -328,7 +351,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`list-records`](commands/list-records.md) | `path_find_records` | List one business object's records: the ones you viewed recently (--bo-name / --bo-id alone), or a folder's (--folder-name with --bo-name / --bo-id… |
 | [`list-related-records`](commands/list-related-records.md) | `path_find_records` | A record's related records as the record viewer shows them to you |
 | [`list-relationships`](commands/list-relationships.md) | `path_data_model` | List a business object's relationships (id, name, the business object it links to), then each one's context |
-| [`list-reports`](../../pathwd-find-records/references/commands/list-reports.md) | `path_folders_reports` | List the reports the user can open: id, business object, grouped, name |
+| [`list-reports`](../../pathwd-find-records/references/commands/list-reports.md) | `path_folders_reports` | List the reports the user can open: id, business object ("Tasks" for a Tasks report: one row per task across business objects), grouped, name |
 | [`list-roles`](commands/list-roles.md) | `path_account` | List roles |
 | [`list-tag-groups`](commands/list-tag-groups.md) | `path_data_model` | List tag groups and their active tags |
 | [`list-user-tasks`](commands/list-user-tasks.md) | `path_my_work` | Your open tasks (the dashboard's task list), as a short table: id, task, record ("Job 1347"), record_id, due (your time zone), soonest due first |
@@ -338,6 +361,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`list-workflow-tasks`](commands/list-workflow-tasks.md) | `path_data_model` | List a business object's workflow tasks (id, title, pathway, assignment, stored rules), then each one's context |
 | [`mark-all-notifications-read`](commands/mark-all-notifications-read.md) | `path_my_settings` | Mark every unread Feed item read (the Feed page "Mark all as read"), or one record's with --record-id |
 | [`mark-notification-read`](commands/mark-notification-read.md) | `path_my_settings` | Mark one of your Feed items (or with --popup, a popup) as read |
+| [`move-dashboard-widget`](../../pathwd-find-records/references/commands/move-dashboard-widget.md) | `path_manage_folders_reports` | Move a widget within its panel's or tab's stack, or to another panel or tab, as the builder's ◀ ▶ and drag: it keeps its name, settings and data… |
 | [`parse-filter`](../../pathwd-find-records/references/commands/parse-filter.md) | `path_data_model` | Validate a Logic Builder formula (e.g. '[Department] = "Retail" AND INMILESTONE("Lead")') against a business object without saving it |
 | [`pathway-run act`](../../pathwd-pathways/references/commands/pathway-run-act.md) | `path_run_pathway` | A non-advancing action on the paused screen, e.g. a lookup search: --set search=Acme [--set page=2] |
 | [`pathway-run available`](../../pathwd-pathways/references/commands/pathway-run-available.md) | `path_pathways` | Which pathways a user could start from a launch point (a record's Pathways tab, the dashboard, a folder or a task), each with its designer context… |
@@ -349,13 +373,15 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`pathway-run start`](../../pathwd-pathways/references/commands/pathway-run-start.md) | `path_run_pathway` | Start a pathway run, exactly as the web app runs it; stops at the first screen that needs input |
 | [`pathway-run submit`](../../pathwd-pathways/references/commands/pathway-run-submit.md) | `path_run_pathway` | Answer the paused screen (only what that screen allows) and continue the run |
 | [`pin-notification`](commands/pin-notification.md) | `path_my_settings` | Pin (or with --unpin, unpin) one of your Feed items |
+| [`remove-dashboard-data-source`](../../pathwd-find-records/references/commands/remove-dashboard-data-source.md) | `path_delete_folder_report_items` | Remove a data source from a dashboard, as the Data Sources tab's Delete: only one no widget uses (change or remove those widgets first) |
+| [`remove-dashboard-widget`](../../pathwd-find-records/references/commands/remove-dashboard-widget.md) | `path_delete_folder_report_items` | Remove a widget from a dashboard, as its settings' Remove Widget; its slot leaves its panel's or tab's stack |
 | [`reset-folder-stickers`](../../pathwd-find-records/references/commands/reset-folder-stickers.md) | `path_delete_folder_report_items` | Put a folder's stickers back to Standard: only its business object's stickers, all shown |
 | [`run-report`](../../pathwd-find-records/references/commands/run-report.md) | `path_folders_reports` | Run a report and print its rows (the web app's report view; in real-world mode only reports the acting user can open): a table of record (the record… |
 | [`run-step`](../../pathwd-pathways/references/commands/run-step.md) | `path_run_pathway` | Run a workflow step on a record (triggers milestone evaluation) |
 | [`search`](commands/search.md) | `path_find_records` | Search records globally, like the web's search (archived records left out unless --include-archived) |
 | [`send-message`](commands/send-message.md) | `path_add_to_record` | Post a message on a record |
 | [`send-record-email`](commands/send-record-email.md) | `path_send_email` | Send a real email from a record, as the record viewer's Email tab Compose → Send does: it goes out from you (your name and PATH email address), the… |
-| [`session-context`](commands/session-context.md) | `path_account` | Show the session context in full: the account and its context, its users and their roles, the pathways you can start from the dashboard with their… |
+| [`session-context`](commands/session-context.md) | `path_account` | Show the session context in full: the account and its context, the account's roles with the names of the members who hold each (names only: no user… |
 | [`set-appointment`](commands/set-appointment.md) | `path_update_record` | Schedule or change a record's appointment field (creates or updates the calendar event that owns it) |
 | [`set-filter`](../../pathwd-find-records/references/commands/set-filter.md) | `path_manage_folders_reports` | Replace a stored Logic Builder filter from formula text |
 | [`share-calendar`](commands/share-calendar.md) | `path_manage_calendars` | Share a calendar with users and/or roles (view or edit its events), make one user its owner, or remove their access — the calendar's owner or an Admin… |
@@ -367,7 +393,12 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`update-calendar`](commands/update-calendar.md) | `path_manage_calendars` | Rename or recolor a calendar, or set what All Users get (view, edit or none) — the calendar's owner or an Admin / Calendar Admin |
 | [`update-calendar-event`](commands/update-calendar-event.md) | `path_manage_calendars` | Update a calendar event, or link/unlink it to a record appointment field |
 | [`update-calendar-group`](commands/update-calendar-group.md) | `path_manage_calendars` | Rename a calendar group or change its calendars (Edit on the group), or set what All Users get (the group's owner or an Admin / Calendar Admin) |
+| [`update-calendar-visibility`](commands/update-calendar-visibility.md) | `path_my_settings` | Show or hide calendars and calendar groups on your Calendar page ("My Calendars"), the way its checkboxes save them |
 | [`update-custom-field`](../../pathwd-find-records/references/commands/update-custom-field.md) | `path_manage_folders_reports` | Change a report Custom Field's name, definition (--expression, or --from/--to) or context (--context / --context-file) |
+| [`update-dashboard`](../../pathwd-find-records/references/commands/update-dashboard.md) | `path_manage_folders_reports` | Change a dashboard's name, context, title, icon, icon color, child-account sharing, layout, widgets or data sources (Edit permission on it; not an… |
+| [`update-dashboard-data-source`](../../pathwd-find-records/references/commands/update-dashboard-data-source.md) | `path_manage_folders_reports` | Change a dashboard data source, as the data source form: its name, a Custom source's filter, Include Archived and groups, and any source's values… |
+| [`update-dashboard-panel`](../../pathwd-find-records/references/commands/update-dashboard-panel.md) | `path_manage_folders_reports` | Change one panel or tab, as the builder's panel controls: its title (Show Title; a tab has one in any case), Show Background (off: no white card, its… |
+| [`update-dashboard-widget`](../../pathwd-find-records/references/commands/update-dashboard-widget.md) | `path_manage_folders_reports` | Change a widget's name, title, data source or settings, as its Widget Settings (only what is given changes; its type stays: remove it and add another… |
 | [`update-folder`](../../pathwd-find-records/references/commands/update-folder.md) | `path_manage_folders_reports` | Change a folder's context or settings, saved the way the folder form saves it (everything else as stored) |
 | [`update-folder-sticker`](../../pathwd-find-records/references/commands/update-folder-sticker.md) | `path_manage_folders_reports` | Change one of the folder's own stickers: name, icon, color, formula and/or context (the rest as stored) |
 | [`update-message`](commands/update-message.md) | `path_update_record` | Update a message on a record |
@@ -379,4 +410,4 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`update-report`](../../pathwd-find-records/references/commands/update-report.md) | `path_manage_folders_reports` | Change a report's context or settings, saved the way the report form saves it (columns, filter, scheduling as stored) |
 | [`upload-record-file`](commands/upload-record-file.md) | `path_add_to_record` | Upload one or more workspace files to a record |
 | [`use-account`](commands/use-account.md) | `path_account` | Set the default account for subsequent commands (kept for this connection), and show its session context: the account and its context (what the… |
-| [`web-link`](commands/web-link.md) | `path_account` | Print the PATH web app link to a record, folder or report (the same link the app opens and shares) |
+| [`web-link`](commands/web-link.md) | `path_account` | Print the PATH web app link to a record, folder or report, Tasks reports included (the same link the app opens and shares) |

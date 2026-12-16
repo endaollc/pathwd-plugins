@@ -56,7 +56,7 @@ run-report --report-id 2496 --user-filter '[{"label":"Salesperson","values":["To
 run-report --report-id 2496 --include-archived
 ```
 
-- 50 rows a page by default (`--per-page`, `--page`); `--all` returns every row.
+- 50 rows a page by default (`--per-page`, `--page`); `--all` returns every row. A report too big for one reply fails with `Response too large`: page through it with `--per-page` (a few hundred rows) and `--page` instead.
 - `--user-filter` fills the report's user filters for this run; `[]` for a row leaves it unapplied.
 - Grouped reports return the groups with their totals.
 
@@ -80,7 +80,8 @@ Column context:
 - Footer: rows shown of the total, the group total rows, and the next page (`--page 2`) when there are more; `[0 rows]` when nothing matches (a report on `CURRENTUSER()` only shows the user's own records).
 - Under the rows, once per session each: `Report context`, `Business object context`, `Column context` (a column's own, else its field's), `Relationship context (column paths)` and `Custom Field context` (filter-only Custom Fields).
 - `--fields record,Vendor` picks columns by name; `--quiet` prints the record ids.
+- A Tasks report has one row per task: `record` is the id of the task's record (rows of several business objects), and there is no `Business object context`.
 
 **Related:** `list-reports` (ids, names, context), `get-report`, `find-records --group-by` (a grouped question with no saved report), `create-report`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).

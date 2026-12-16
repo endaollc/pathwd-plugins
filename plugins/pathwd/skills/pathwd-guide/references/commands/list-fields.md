@@ -62,7 +62,7 @@ Field context:
 Columns to read:
 
 - `id`: the `field_id` in `create-record` / `update-record --data`.
-- `type`: the `field_type`; what each takes as a stored value is in the [`path-cli` guide](../commands.md)'s [field-values.md](../cli/field-values.md). `(date only)`: the field stores noon on the user's clock that day. `(%)`: a number shown as a percent, stored as a fraction (50% = `0.5`).
+- `type`: the `field_type`; what each takes as a stored value is in the [`path-cli` guide](../commands.md)'s [field-values.md](../cli/field-values.md). `(date only)`: the field stores noon on the user's clock that day. `(%)`: a number shown as a percent, stored as a fraction (50% = `0.5`). `percent (no %)`: a Percent field with its percent symbol off, a plain number (35 is stored `35`).
 - `req`: `yes` when the field is required.
 - `from`: the relationship a linked field shows a value through; nothing writes it on this record.
 - `options`: a preset Selection's exact option texts (the stored value is one of them), cut at 50 characters; `values of <business object>: <field>` for a Selection drawn from another business object's records.

@@ -58,4 +58,4 @@ update-notification-settings --phone "(512) 555-0142" --set task_assignee.text=o
 
 **Related:** `get-notification-settings`, `get-profile`, `update-profile`, `list-feed`, `list-popups`.
 
-Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-profile`](update-profile.md).
+Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-profile`](update-profile.md), [`update-calendar-visibility`](update-calendar-visibility.md).

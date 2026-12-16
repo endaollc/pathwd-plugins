@@ -87,7 +87,7 @@ id                       | name                                       | mileston
 
 - First line: `<n> <records> match: <formula as PATH read it>`. Read the echo back: `""` shows as `?` (a rule left out), several milestones as `INANYMILESTONE(...)`.
 - Columns to read: `id` (opens the record: `get-record --record-id <id>`), `name` (the identifier), `milestones`, then one column per field the formula uses on the business object itself (or each `--columns` name), as **display text** on the user's clock (`$1,250.00`, `8.250%`, `8/27/26, 10:22 AM`). Long cells end in `…`.
-- 25 a page; the footer says which records of how many and how to get the rest.
+- 25 a page (`--per-page` up to 100); the footer says which records of how many and how to get the rest.
 - `--count`: the first line alone.
 - `--group-by`: the first line, then one row per group with `Count` and each total (`"<field> (total)"`), and a footer naming the sort (`[3 groups, by Total Sell With Tax (total) (largest first)]`).
 - `--catalog`: what can be searched — fields with type and options, relationship fields, relationships, milestones, steps — then their designer context.

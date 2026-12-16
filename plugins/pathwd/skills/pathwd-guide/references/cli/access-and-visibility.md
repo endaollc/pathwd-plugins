@@ -44,6 +44,7 @@ Work through these in order; the first one that applies is usually the answer.
 | Tasks | Completing: anyone who can see it, unless it is set so only the assignee can finish (then the assignee, its creator or an Admin), or needs Edit permission on the record to finish. Cancelling, reassigning and editing depend on the task's own settings and on being its creator or an Admin. A task with a pathway is completed by running the pathway. |
 | History | A record's history: the record must open for the user. An activity session (`get-history-session`): Admin, Designer or User Admin, or the session's record must open for them. |
 | Folders and reports | Create a folder: Create Folders on its business object. Create a report: Create Reports on it (the creator owns the report). Change a folder's or report's filter, columns or context: Edit on that folder or report; folder and report admins have all. |
+| Dashboards | Only in accounts with Dashboards turned on; elsewhere every dashboard command answers `Dashboards are turned off in account …`. Create a dashboard: an Admin, or Create Reports on at least one business object (the creator owns it). Open, change or delete one: View, Edit or Delete on that dashboard (`list-dashboards` shows what the user has); a dashboard inherited from the parent account can't be changed or deleted in the child account. |
 | Calendars | Create, change or delete an event: Edit on its calendar (a grant, ownership, or the calendar's All Users level; Admins and Calendar Admins have all), and on a calendar it moves to. A record's appointment also needs Edit on the record's business object and the field shown to them. Read-only Google / Office 365 events can't be changed. |
 | Calendar management | Creating calendars and calendar groups: Admin or Calendar Admin. Renaming, recoloring, sharing or deleting one: its owner, or an Admin / Calendar Admin. |
 | Pathways | A run follows the pathway's launch rules (role, where it's shown, starting business object, record access, visibility criteria). Once running, its steps aren't held to the user's create, edit and archive permissions or the record viewer's field visibility, as in the web app. |
@@ -62,7 +63,7 @@ Work through these in order; the first one that applies is usually the answer.
 
 ## Deactivated members
 
-- A deactivated member keeps their records, tasks and history. `list-users` and the session context's user list leave them out and say how many. They can't be impersonated and can't use the account.
+- A deactivated member keeps their records, tasks and history. `list-users` and `session-context`'s roles block leave them out and say how many. They can't be impersonated and can't use the account.
 - Tasks still assigned to them stay open until someone reassigns them (`assign-task`).
 
 ## Related

@@ -152,9 +152,11 @@ Every reason the CLI gives:
 | `they can't see calendar …` |
 | `they can't view …` |
 | `they can't view its business object` |
+| `they don't have … permission on it` |
 | `they don't have Archive permission on …` |
 | `they don't have Create Folders permission on …` |
 | `they don't have Create Reports permission on …` |
+| `they don't have Create Reports permission on any business object` |
 | `they don't have Edit permission on …` |
 | `they don't have Edit permission on folder …` |
 | `they don't have Edit permission on report "…"` |

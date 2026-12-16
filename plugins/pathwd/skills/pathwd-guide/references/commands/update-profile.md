@@ -56,4 +56,4 @@ muted report emails: 3830
 
 **Related:** `get-profile`, `update-notification-settings`, `get-notification-settings`.
 
-Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-notification-settings`](update-notification-settings.md).
+Related commands: [`mark-notification-read`](mark-notification-read.md), [`mark-all-notifications-read`](mark-all-notifications-read.md), [`pin-notification`](pin-notification.md), [`update-notification-settings`](update-notification-settings.md), [`update-calendar-visibility`](update-calendar-visibility.md).

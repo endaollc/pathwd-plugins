@@ -15,7 +15,7 @@ Options:
   --title <text>    Title contains
   --content <text>  Content contains
   --page <n>        Page number (default: "1")
-  --per-page <n>    Items per page (default: "25")
+  --per-page <n>    Items per page (at most 100) (default: "25")
 ```
 
 ## Examples

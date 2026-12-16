@@ -34,7 +34,7 @@ find-records --bo-name Job --catalog
 <!-- generated:field-kinds -->
 | Kind | Field types (`--catalog` shows each field's type) | Operators | Values | Empty / has a value |
 |---|---|---|---|---|
-| text | Aggregate Text, Calendar Event, Email, Format, Long Text, Notes, Phone Number, Tag, Text, Text Expression, URL | `=` `ISANYOF` `ISNOTANYOF` `!=` `CONTAINS` `NOTCONTAINS` `ISEMPTY` `ISNOTEMPTY` | `"text"`: `=` and ISANYOF are exact and case-sensitive, CONTAINS ignores case | `ISEMPTY` / `ISNOTEMPTY` (never `= ""`) |
+| text | Aggregate Text, Calendar Event, Email, Format, HTML, Long Text, Notes, Phone Number, Tag, Text, Text Expression, URL | `=` `ISANYOF` `ISNOTANYOF` `!=` `CONTAINS` `NOTCONTAINS` `ISEMPTY` `ISNOTEMPTY` | `"text"`: `=` and ISANYOF are exact and case-sensitive, CONTAINS ignores case | `ISEMPTY` / `ISNOTEMPTY` (never `= ""`) |
 | number | Aggregate Count, Aggregate Number, Auto Number, Currency, ID, Number, Number Expression, Percent | `=` `ISANYOF` `ISNOTANYOF` `!=` `<` `<=` `>` `>=` `ISEMPTY` `ISNOTEMPTY` | `5000`, `-1`, `12.5` (no `$`, commas or `%`; a percentage as shown: `8.25` for 8.25%) | `ISEMPTY` / `ISNOTEMPTY`; aggregates are `0`, never empty |
 | time span | Aggregate Time Span, Time Span, Time Span Expression | `=` `!=` `<` `<=` `>` `>=` `ISEMPTY` `ISNOTEMPTY` | `HOURS(2)`, `DAYS(1)`, `MINUTES(90)`, `TIMESPAN(1, 12)` | `ISEMPTY` / `ISNOTEMPTY` |
 | date | Appointment, Date And Time | `=` `<` `<=` `>=` `>` `BETWEENDATES` `!=` `ISANYTIME` `ISEMPTY` `INTHELAST` `INTHENEXT` `MORETHANAGO / MORETHANFROMNOW` `BETWEENRANGE` the calendar periods | `DATE("2026-10-01")`, `DATE("2026-10-01 14:30")` on the account's clock; `=` matches the whole day | `ISEMPTY`; has a value: `ISANYTIME` |
@@ -100,6 +100,13 @@ find-records --bo-name Job --catalog
 | `NOTHASALLSTEPS("step", ...)` | True while the record is missing at least one of the steps. | `HASALLSTEPS(…)` |
 | `NOSTEPS("relationship"?)` | True while the record has no step. NOSTEPS("Customer") checks the related record. | — |
 
+**Tasks (only on accounts with task reporting; see Task rules)**
+
+| Function | True when / means | Negative (there is no NOT) |
+|---|---|---|
+| `HASTASK("task")` | True when the record has the task, in any status ("AnyTask" for any task at all). | `NOTHASTASK(…)` |
+| `NOTHASTASK("task")` | True when the record has never had the task. | `HASTASK(…)` |
+
 **Milestone and step dates (use them where a date goes)**
 
 | Function | True when / means | Negative (there is no NOT) |
@@ -133,6 +140,20 @@ Every other name is unknown: there is no `NOT`, `IN`, `LIKE`, `BETWEEN`, `ISBLAN
 <!-- /generated:functions -->
 
 Spans for `INTHELAST`, `INTHENEXT`, `MORETHANAGO`, `MORETHANFROMNOW` and `BETWEENRANGE`: `DAYS(n)`, `WEEKS(n)`, `MONTHS(n)`, `YEARS(n)`. `HOURS`, `MINUTES`, `SECONDS` and `TIMESPAN` are values for Time Span fields only.
+
+## Task rules
+
+Task rules test the tasks on a record. They work in **folder filters, report filters and find-records** only, and only on accounts where task reporting is on (elsewhere the formula is refused with a message saying so).
+
+- `[Tasks.<task>.<DataPoint>]` is compared like a field: `[Tasks.Measure.Status] = "Open"`, `[Tasks.Measure.AssignedTo] = CURRENTUSER()`, `INTHELAST([Tasks.Measure.CompletedOn], DAYS(7))`, `[Tasks.Measure.Overdue] = TRUE`.
+- `<task>` is the task's name, `#<id>` for its id, or `AnyTask` for any task on the record (tasks added by hand included): `[Tasks.AnyTask.Status] = "Open"`.
+- `HASTASK("<task>")` / `NOTHASTASK("<task>")`: the record has / has never had the task, in any status. One task per call.
+- Through a relationship, prefix its name: `[Customer.Tasks.Follow Up.Status] = "Open"`, `HASTASK("Customer.Follow Up")`.
+- Data points: `Status` (`"Open"`, `"Completed"`, `"Cancelled"`, or `"Finished"` = completed or cancelled); users `AssignedTo`, `CreatedBy`, `CompletedBy`, `CancelledBy`, `FinishedBy` (`CURRENTUSER()`, a user's full name in quotes, or a user id; `ISEMPTY([Tasks.Measure.AssignedTo])` = unassigned); dates `CreatedOn`, `DueOn`, `CompletedOn`, `CancelledOn`, `FinishedOn` (every date function); `Overdue` (`TRUE` / `FALSE`: open and past its due date); text `Notes`, and `TaskName` (for `AnyTask`).
+- A record can hold several copies of a task. A positive rule (`=`, `ISANYOF`, `CONTAINS`, a date check) matches when **some** copy matches; a negative rule (`!=`, `ISNOTANYOF`, `NOTCONTAINS`, `ISEMPTY`) matches when **no** copy does. Rules about the same task joined by `AND` at one level must all hold on the **same** copy: `[Tasks.Measure.Status] = "Open" AND [Tasks.Measure.AssignedTo] = CURRENTUSER()` is "an open Measure task assigned to me".
+- Two tasks with the same name on one business object, or a relationship named "Tasks", are refused with how to write each (`[Tasks.#5842.Status]`).
+
+`find-records --catalog` lists the tasks and data points when the account has them.
 
 ## Empty values
 

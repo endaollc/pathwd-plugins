@@ -72,6 +72,7 @@ becomes `--data '{"fields":[{"field_id":191649,"value":0.09},{"field_id":191635,
 | Date And Time | `date_time` | yes | a date as in "Dates" below, read on the user's clock | a UTC ISO timestamp: `"2026-10-15T14:30:00.000Z"`; date-only fields: noon on the user's clock (see "Dates") | `null` |
 | Email | `email` | yes | an email address (checked as `name@domain.tld`) | a string: `"pat@example.com"` | `""` |
 | Format | `format` | yes | any text, kept as typed | a string: `"Smith Plumbing"` | `""` |
+| HTML | `html` | yes | HTML, kept as typed (`<p>Hello <b>there</b></p>`); plain text is kept as text | a string of HTML: `"<p>Hello <b>there</b></p>"`. PATH cleans it when saved: scripts, unknown tags and attributes go, and only images embedded as `data:` URIs are kept (no image links). Shown as plain text in record output; never a table, report or folder column | `""` |
 | ID | `id` | yes | `1250`, `1,250.50`, `$1250` (commas, `$`, `%` and spaces are dropped) | a number: `1250.5` (not a string) | `null` |
 | Long Text | `long_text` | yes | any text, kept as typed | a string: `"Smith Plumbing"` | `""` |
 | Notes | `notes` | no | not on forms (a Post Note screen adds a note) | refused: `add-record-note` / `update-record-note` / `delete-record-note` | — |
@@ -90,7 +91,9 @@ becomes `--data '{"fields":[{"field_id":191649,"value":0.09},{"field_id":191635,
 Blank words on a pathway screen: `null`, `(blank)`, `blank` or nothing (`--set "Field="`).
 <!-- /generated:field-types -->
 
-A Number field formatted with a percent symbol (`get-field` shows its format) behaves like a Percent field: it is typed as `50` and stored as `0.5`.
+An HTML field (`html`) holds formatted text (bold, lists, tables, links, pictures) as HTML. Write it as HTML; PATH cleans the value when it is saved and keeps only pictures embedded in it as `data:` URIs. Record output shows its plain text. HTML fields can't be table, folder or report columns.
+
+A Number field formatted with a percent symbol (`get-field` shows its format) behaves like a Percent field: it is typed as `50` and stored as `0.5`. The other way round, a Percent field whose percent symbol is turned off (`list-fields` type `percent (no %)`) is a plain number: typed, stored and filtered as `35`, shown as `35`.
 
 ## Dates
 
@@ -127,7 +130,7 @@ Times are on the **user's clock**: the time zone in their PATH profile (`get-pro
   | Logic Builder formulas (`find-records --logic`, folder and report filters) | `50` | the shown number: `[Deposit Percentage] = 50` matches 50%; `= 0.5` matches nothing, and `50%` is a syntax error |
   | `get-record`, `find-records` and report output | `50%` | display text |
 
-  This holds for Percent fields and for Number fields (and Number Expressions) formatted with a percent symbol: Tax Rate 8.25% is stored `0.0825` and filtered as `[Tax Rate] = 8.25`.
+  This holds for every field whose percent symbol is on, Percent fields and Number fields (and Number Expressions) alike: Tax Rate 8.25% is stored `0.0825` and filtered as `[Tax Rate] = 8.25`. A Percent field with the symbol turned off is a plain number everywhere.
 - Calculated numbers (Number Expression, Aggregate Number, Aggregate Count, Auto Number) can't be written; change the fields they are calculated from.
 
 ## Time spans
