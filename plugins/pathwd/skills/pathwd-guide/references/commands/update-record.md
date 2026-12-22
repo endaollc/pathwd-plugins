@@ -51,4 +51,4 @@ Milestones: Ordering, Deposit Needed
 
 **Related:** `get-record --raw` (field ids with their current stored values), `list-fields` (ids, types, options), `pathway-run available --record-id <id>`.
 
-Related commands: [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).
+Related commands: [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).

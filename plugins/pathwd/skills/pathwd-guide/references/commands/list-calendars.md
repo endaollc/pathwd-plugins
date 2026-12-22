@@ -5,8 +5,9 @@ Runs with: path_calendars(command: "list-calendars", args: "<flags>") (read-only
 ```
 Usage: list-calendars [options]
 
-List calendars: id, name, synced (google / outlook when merged with one),
-owner. get-calendar <id> shows who it is shared with
+List calendars: id, name, status, synced (google / outlook when merged with
+one), owner. An inactive calendar keeps its events, but no new event can be put
+on it. get-calendar <id> shows who it is shared with
 
 Options:
 ```

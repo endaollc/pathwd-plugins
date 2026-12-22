@@ -36,4 +36,4 @@ update-message --record-id 6aa15f317c0cf38a06d4160b --message-id 6ab3cac1da02468
 
 **Related:** `list-record-messages`, `send-message`, `delete-message`.
 
-Related commands: [`update-record`](update-record.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md).
+Related commands: [`update-record`](update-record.md), [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md).

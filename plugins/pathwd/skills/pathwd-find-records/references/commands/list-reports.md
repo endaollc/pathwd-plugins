@@ -52,4 +52,4 @@ Report context:
 
 **Related:** `get-report` (columns, Custom Fields, filter as a formula), `run-report`, `create-report`, `update-report`, `web-link report <id>`.
 
-Related commands: [`list-folders`](list-folders.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).
+Related commands: [`list-folders`](list-folders.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md), [`get-dashboard-data`](get-dashboard-data.md).

@@ -42,4 +42,4 @@ On PATHwd `--note-file` reads a workspace file; `write_workspace_file` writes on
 
 **Related:** `list-record-notes`, `add-record-note`, `delete-record-note`.
 
-Related commands: [`update-record`](update-record.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md), [`list-record-notes`](list-record-notes.md).
+Related commands: [`update-record`](update-record.md), [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md), [`list-record-notes`](list-record-notes.md).

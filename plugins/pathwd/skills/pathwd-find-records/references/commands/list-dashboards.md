@@ -49,4 +49,4 @@ Dashboard context:
 
 **Related:** `get-dashboard`, `create-dashboard`, `update-dashboard`, `delete-dashboard`, `list-reports`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`get-dashboard`](get-dashboard.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`get-dashboard`](get-dashboard.md), [`get-dashboard-data`](get-dashboard-data.md).

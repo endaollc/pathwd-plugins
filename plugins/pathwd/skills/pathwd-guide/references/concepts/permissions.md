@@ -30,7 +30,7 @@ Each role sets, per business object:
 | **Edit** | Creating records and changing their fields and links, adding notes. Pathway runs are exempt: a pathway the user may start does its own edits. |
 | **Archive** | Archiving and unarchiving records. |
 | **Create Folders** | Creating folders on the business object. |
-| **Create Reports** | Creating reports on it; the creator owns the report. Create Reports on any business object also allows creating dashboards. |
+| **Create Reports** | Creating reports on it; the creator owns the report. |
 
 Whether a business object appears in the web app's menu (and in quick search) is a separate setting; a viewable business object can be left out of the menu and still be reached through linked records and folders.
 

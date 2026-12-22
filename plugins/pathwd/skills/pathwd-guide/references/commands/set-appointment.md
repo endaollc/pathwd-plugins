@@ -66,4 +66,4 @@ set-appointment 6a974f7139848dc849b4a720 --field 191972 --location "1200 Example
 
 **Related:** `clear-appointment`, `list-appointment-fields`, `list-calendar-events --record-id`, `create-calendar-event --record`, `list-calendars`.
 
-Related commands: [`update-record`](update-record.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).
+Related commands: [`update-record`](update-record.md), [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).

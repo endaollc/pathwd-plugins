@@ -5,10 +5,10 @@ Runs with: path_manage_folders_reports(command: "create-dashboard", args: "<flag
 ```
 Usage: create-dashboard [options]
 
-Create an empty dashboard (no rows), as the web's + next to Dashboards: an
-Admin, or anyone with Create Reports on at least one business object. You
-become its owner. Build it with update-dashboard --layout, or in the web app's
-builder. Only in accounts with Dashboards turned on
+Create an empty dashboard (no rows), as the web's + next to Dashboards: Admins
+and Designers only. You become its owner. Build it with update-dashboard
+--layout, or in the web app's builder. Only in accounts with Dashboards turned
+on
 
 Options:
   --name <name>                   Dashboard name (unique in the account)
@@ -25,7 +25,7 @@ Options:
 
 ## Notes
 
-Creates an empty dashboard (no rows), as the **+** next to Dashboards in the web app's side menu does. The user becomes its owner. Its rows, panels and tabs are built afterwards with `update-dashboard --layout`, or in the web app's builder. Needs an Admin, or Create Reports on at least one business object, in an account with dashboards turned on.
+Creates an empty dashboard (no rows), as the **+** next to Dashboards in the web app's side menu does. The user becomes its owner. Its rows, panels and tabs are built afterwards with `update-dashboard --layout`, or in the web app's builder. Only Admins and Designers can create a dashboard, in an account with dashboards turned on.
 
 **Examples**
 
@@ -44,10 +44,10 @@ create-dashboard --name "Branch KPIs" --share-with-child-accounts
 
 **Common errors**
 
-- `<user> can't create a dashboard — they don't have Create Reports permission on any business object, as in the web app.`
+- `<user> can't create a dashboard — only Admins and Designers can create dashboards, as in the web app.`
 - A 422 naming `name`: the account already has a dashboard with that name.
 - `Dashboards are turned off in account 1234: …`.
 
 **Related:** `update-dashboard`, `get-dashboard`, `list-dashboards`.
 
-Related commands: [`create-folder`](create-folder.md), [`update-folder`](update-folder.md), [`create-report`](create-report.md), [`update-report`](update-report.md), [`update-dashboard`](update-dashboard.md), [`update-dashboard-panel`](update-dashboard-panel.md), [`add-dashboard-widget`](add-dashboard-widget.md), [`update-dashboard-widget`](update-dashboard-widget.md), [`move-dashboard-widget`](move-dashboard-widget.md), [`add-dashboard-data-source`](add-dashboard-data-source.md), [`update-dashboard-data-source`](update-dashboard-data-source.md), [`set-filter`](set-filter.md), [`create-folder-sticker`](create-folder-sticker.md), [`update-folder-sticker`](update-folder-sticker.md), [`hide-folder-sticker`](hide-folder-sticker.md), [`show-folder-sticker`](show-folder-sticker.md), [`create-custom-field`](create-custom-field.md), [`update-custom-field`](update-custom-field.md), [`delete-folder-sticker`](delete-folder-sticker.md), [`reset-folder-stickers`](reset-folder-stickers.md), [`delete-custom-field`](delete-custom-field.md), [`delete-dashboard`](delete-dashboard.md), [`remove-dashboard-widget`](remove-dashboard-widget.md), [`remove-dashboard-data-source`](remove-dashboard-data-source.md).
+Related commands: [`create-folder`](create-folder.md), [`update-folder`](update-folder.md), [`create-report`](create-report.md), [`update-report`](update-report.md), [`update-dashboard`](update-dashboard.md), [`update-dashboard-panel`](update-dashboard-panel.md), [`add-dashboard-widget`](add-dashboard-widget.md), [`update-dashboard-widget`](update-dashboard-widget.md), [`move-dashboard-widget`](move-dashboard-widget.md), [`add-sheet-column`](add-sheet-column.md), [`update-sheet-column`](update-sheet-column.md), [`move-sheet-column`](move-sheet-column.md), [`add-dashboard-data-source`](add-dashboard-data-source.md), [`update-dashboard-data-source`](update-dashboard-data-source.md), [`set-filter`](set-filter.md), [`create-folder-sticker`](create-folder-sticker.md), [`update-folder-sticker`](update-folder-sticker.md), [`hide-folder-sticker`](hide-folder-sticker.md), [`show-folder-sticker`](show-folder-sticker.md), [`create-custom-field`](create-custom-field.md), [`update-custom-field`](update-custom-field.md), [`delete-folder-sticker`](delete-folder-sticker.md), [`reset-folder-stickers`](reset-folder-stickers.md), [`delete-custom-field`](delete-custom-field.md), [`delete-dashboard`](delete-dashboard.md), [`remove-dashboard-widget`](remove-dashboard-widget.md), [`remove-sheet-column`](remove-sheet-column.md), [`remove-dashboard-data-source`](remove-dashboard-data-source.md).

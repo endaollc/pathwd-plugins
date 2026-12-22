@@ -44,4 +44,4 @@ Unarchived record 6a9072ad182de742a29942f1 (Job 26-0052)
 
 **Related:** `archive-record`, `search --include-archived`, `find-records --include-archived`, `get-record`, `unarchive-record-file` (a file, not a record).
 
-Related commands: [`update-record`](update-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).
+Related commands: [`update-record`](update-record.md), [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-record-file`](update-record-file.md), [`update-message`](update-message.md).

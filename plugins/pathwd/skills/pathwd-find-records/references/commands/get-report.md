@@ -17,10 +17,6 @@ Arguments:
 Options:
 ```
 
-## Examples
-
-- args: `42`
-
 ## Notes
 
 Shows how a saved report is built: its columns, its filter-only Custom Fields, its filter and its user filters, and the report's and each column's context. It doesn't return rows: `run-report` does.
@@ -78,4 +74,4 @@ filter: [Status] = "Open" AND [Job.Department] = "Retail"
 
 **Related:** `run-report`, `get-filter report <id>`, `set-filter report <id>`, `update-report`, `create-custom-field`, `list-reports`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md), [`get-dashboard-data`](get-dashboard-data.md).

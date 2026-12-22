@@ -57,4 +57,4 @@ On the PATHwd, archiving counts as a removal: a credential with deletes off answ
 
 **Related:** `unarchive-record`, `search --include-archived` (find archived records), `get-record` (`[archived]` in the header; `get-record --raw` shows when), `archive-record-file` (a file, not a record).
 
-Related commands: [`unlink-record`](unlink-record.md), [`create-record`](create-record.md), [`link-record`](link-record.md).
+Related commands: [`unlink-record`](unlink-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md), [`create-record`](create-record.md), [`link-record`](link-record.md).

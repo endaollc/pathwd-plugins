@@ -32,8 +32,9 @@ Reference files:
 |---------|------|--------------|
 | [`add-dashboard-data-source`](references/commands/add-dashboard-data-source.md) | `path_manage_folders_reports` | Add a data source to a dashboard, as the settings' Data Sources → Add New: a Folder, a Report (Full or Summary) or a Custom source (a business object… |
 | [`add-dashboard-widget`](references/commands/add-dashboard-widget.md) | `path_manage_folders_reports` | Add a widget to a panel or tab of a dashboard, as the builder's Add Widget: into the empty panel or tab, else at the end of its widget stack… |
+| [`add-sheet-column`](references/commands/add-sheet-column.md) | `path_manage_folders_reports` | Add a column to a dashboard Sheet widget, as its settings' + Add Column: a Field of the source's business object (--field), a related record's field… |
 | [`create-custom-field`](references/commands/create-custom-field.md) | `path_manage_folders_reports` | Add a filter-only Custom Field to a report: a calculation (--expression, expression syntax; task values as [Tasks.<task>.<value>]) or a Time Between… |
-| [`create-dashboard`](references/commands/create-dashboard.md) | `path_manage_folders_reports` | Create an empty dashboard (no rows), as the web's + next to Dashboards: an Admin, or anyone with Create Reports on at least one business object |
+| [`create-dashboard`](references/commands/create-dashboard.md) | `path_manage_folders_reports` | Create an empty dashboard (no rows), as the web's + next to Dashboards: Admins and Designers only |
 | [`create-folder`](references/commands/create-folder.md) | `path_manage_folders_reports` | Create a folder with permissions (and its context: --context / --context-file) |
 | [`create-folder-sticker`](references/commands/create-folder-sticker.md) | `path_manage_folders_reports` | Add a sticker of the folder's own (shown on its rows when its formula matches), saved the way the folder form saves it |
 | [`create-report`](references/commands/create-report.md) | `path_manage_folders_reports` | Create a report the way the web report builder does: columns (fields, Relationship.Field, milestone/step dates, Milestones, Count, CALC(<expression>)… |
@@ -41,7 +42,8 @@ Reference files:
 | [`delete-dashboard`](references/commands/delete-dashboard.md) | `path_delete_folder_report_items` | Delete a dashboard permanently (Delete permission on it; not an inherited one) |
 | [`delete-folder-sticker`](references/commands/delete-folder-sticker.md) | `path_delete_folder_report_items` | Delete one of the folder's own stickers (permanent) |
 | [`find-records`](references/commands/find-records.md) | `path_find_records` | Advanced search: the records of one business object that match a Logic Builder formula (e.g. 'ISLASTWEEK([Created Date]) AND HASSTEP("Job Won")'), run… |
-| [`get-dashboard`](references/commands/get-dashboard.md) | `path_folders_reports` | Show a dashboard: its settings, what you can do with it, its revision, its layout as readable lines (each row's height, each panel's title and width… |
+| [`get-dashboard`](references/commands/get-dashboard.md) | `path_folders_reports` | Show a dashboard: its settings, what you can do with it, its revision, its layout as readable lines (each row's height, "fills space" on the row that… |
+| [`get-dashboard-data`](references/commands/get-dashboard-data.md) | `path_folders_reports` | What every widget of a dashboard shows, as the web app shows it to you (your permissions; each data source run once and shared by its widgets), in… |
 | [`get-filter`](references/commands/get-filter.md) | `path_data_model` | Print a stored Logic Builder filter as formula text (milestone criteria, task criteria, Fork conditions, folder/report/sticker filters, visibility… |
 | [`get-report`](references/commands/get-report.md) | `path_folders_reports` | Show a report: its business object and type, its columns (column id, name, type, hidden, the COLUMN("name") a filter compares, a computed column's… |
 | [`hide-folder-sticker`](references/commands/hide-folder-sticker.md) | `path_manage_folders_reports` | Hide an inherited business object sticker on this folder (it keeps showing on the business object's other folders) |
@@ -49,9 +51,11 @@ Reference files:
 | [`list-folders`](references/commands/list-folders.md) | `path_folders_reports` | List the folders in the user's folder menu: id, business object, name |
 | [`list-reports`](references/commands/list-reports.md) | `path_folders_reports` | List the reports the user can open: id, business object ("Tasks" for a Tasks report: one row per task across business objects), grouped, name |
 | [`move-dashboard-widget`](references/commands/move-dashboard-widget.md) | `path_manage_folders_reports` | Move a widget within its panel's or tab's stack, or to another panel or tab, as the builder's ◀ ▶ and drag: it keeps its name, settings and data… |
+| [`move-sheet-column`](references/commands/move-sheet-column.md) | `path_manage_folders_reports` | Move a column of a dashboard Sheet widget to another place in its column list, as dragging it in the Sheet settings (sorted columns sort in column… |
 | [`parse-filter`](references/commands/parse-filter.md) | `path_data_model` | Validate a Logic Builder formula (e.g. '[Department] = "Retail" AND INMILESTONE("Lead")') against a business object without saving it |
 | [`remove-dashboard-data-source`](references/commands/remove-dashboard-data-source.md) | `path_delete_folder_report_items` | Remove a data source from a dashboard, as the Data Sources tab's Delete: only one no widget uses (change or remove those widgets first) |
 | [`remove-dashboard-widget`](references/commands/remove-dashboard-widget.md) | `path_delete_folder_report_items` | Remove a widget from a dashboard, as its settings' Remove Widget; its slot leaves its panel's or tab's stack |
+| [`remove-sheet-column`](references/commands/remove-sheet-column.md) | `path_delete_folder_report_items` | Remove a column from a dashboard Sheet widget, as its row's remove button in the Sheet settings |
 | [`reset-folder-stickers`](references/commands/reset-folder-stickers.md) | `path_delete_folder_report_items` | Put a folder's stickers back to Standard: only its business object's stickers, all shown |
 | [`run-report`](references/commands/run-report.md) | `path_folders_reports` | Run a report and print its rows (the web app's report view; in real-world mode only reports the acting user can open): a table of record (the record… |
 | [`set-filter`](references/commands/set-filter.md) | `path_manage_folders_reports` | Replace a stored Logic Builder filter from formula text |
@@ -64,3 +68,4 @@ Reference files:
 | [`update-folder`](references/commands/update-folder.md) | `path_manage_folders_reports` | Change a folder's context or settings, saved the way the folder form saves it (everything else as stored) |
 | [`update-folder-sticker`](references/commands/update-folder-sticker.md) | `path_manage_folders_reports` | Change one of the folder's own stickers: name, icon, color, formula and/or context (the rest as stored) |
 | [`update-report`](references/commands/update-report.md) | `path_manage_folders_reports` | Change a report's context or settings, saved the way the report form saves it (columns, filter, scheduling as stored) |
+| [`update-sheet-column`](references/commands/update-sheet-column.md) | `path_manage_folders_reports` | Change a column of a dashboard Sheet widget, as the column's row in the Sheet settings: its title, width, sort, Editable, Total, View and Edit… |

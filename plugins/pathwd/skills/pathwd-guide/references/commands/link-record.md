@@ -54,4 +54,4 @@ Linked record 6a9056455ff33756afba5084 (Job 26-0050) to record 6a9056c05ff33756a
 
 **Related:** `unlink-record`, `list-related-records` (check the link), `list-relationships`, `create-record` (create first, then link). A pathway that creates a linked record (a Job Item from its Job) usually links it too.
 
-Related commands: [`create-record`](create-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md).
+Related commands: [`create-record`](create-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md).

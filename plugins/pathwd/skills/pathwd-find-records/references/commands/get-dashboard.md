@@ -6,8 +6,9 @@ Runs with: path_folders_reports(command: "get-dashboard", args: "<flags>") (read
 Usage: get-dashboard [options] <dashboard>
 
 Show a dashboard: its settings, what you can do with it, its revision, its
-layout as readable lines (each row's height, each panel's title and width out
-of 12, tabs in brackets), each widget by its name with its panel or tab id in
+layout as readable lines (each row's height, "fills space" on the row that
+grows to fill the room below the rows, each panel's title and width out of 12,
+tabs in brackets), each widget by its name with its panel or tab id in
 brackets, its type and settings (a Folder or Report widget names its business
 object and folder or report, a Bar or Pie Chart the total it plots, a
 Leaderboard the total it ranks by and how many, a Map its Address relationship,
@@ -64,7 +65,7 @@ shared with child accounts: no
 you can: owner
 revision: 4
 updated: 2026-12-07T11:00:00.000Z
-rows: 2 (6 height units; 6 fill a screen)
+rows: 2 (6 height units)
 layout:
   Row 1 (height 1): Jobs won 6 | Pipeline value 6
   Row 2 (height 5): Pipeline 8 [By milestone, By salesperson] | (no title) 4
@@ -84,8 +85,8 @@ layout json: {"rows":[{"height":1,"panels":[{"id":"p1","title":"Jobs won","width
 dashboard context: Weekly sales meeting.
 ```
 
-- A dashboard is rows; each row has a height from 1 to 6 units (6 units fill the screen) and 1 to 4 panels. A layout line lists each panel's title (`(no title)` when it has none) and its width out of 12, then its tabs in brackets.
-- `title`: whether the dashboard's name shows at its top (`shown` / `hidden`).
+- A dashboard is rows; each row has a height from 1 to 6 units (the height of its widgets; `rows:` totals them) and 1 to 4 panels. A layout line lists each panel's title (`(no title)` when it has none) and its width out of 12, then its tabs in brackets.
+- `title`: the stored Show Title (`shown` / `hidden`). The web app always shows the dashboard's title and icon; only older apps read it.
 - `inherited: yes, from account …` marks a parent account's dashboard: read-only here.
 - `widgets:` lists each widget, in layout order, by its name (given automatically from its panel and tab titles, e.g. `Pipeline › By milestone`, or `Folder 1` in a panel with no title; editable in the web app), the id of its panel or tab in brackets, then its type with its settings in brackets; `(none)` when every panel and tab is empty. The types:
   - **User Recents**, **User Bookmarks**, **User Tasks**, **User Feed**, **User Calendar**, **User Pathways**: each viewer's own items, as on the web app's Dashboard (`User Tasks (text filter, sort: Due Date)`).
@@ -94,16 +95,19 @@ dashboard context: Weekly sales meeting.
   - **Map**: a data source's records as pins, by the Address relationship (`Map (Job Site)`), or `Map (address records)` when the records are Addresses.
 
   - **KPI**, **Goal**, **Line Chart**, **Comparison Bar Chart**, **Leaderboard**, **Histogram**: by the value they show, with their settings (`KPI (Total Sell, vs Won · Prior 30 Days › Total Sell, percent, sparkline: Won by Month › Total Sell)`, `Goal (Count of 30, bar, pace: month)`).
+  - **Sheet**: an editable table of a data source's records, by its column count, how it saves and its row buttons (`Sheet (8 columns, auto-update, navigate, archive, 2 row colors)`). Its columns follow, indented, one `column <key> "<title>": <kind and settings>` line each (`column c2 "Sell": Field Sell Price (501), editable, total, edit: roles 5`): the key is what `update-sheet-column` and `update-sheet-cells` take.
   - A **User Pathways** widget limited to some pathways ends `only pathways Win Job (3), Lose Job (9)`.
-  - Each visual widget (KPI, Goal, the charts, Leaderboard, Histogram, Map) ends `title shown` or `title hidden` (its Show Title).
+  - Each visual widget (KPI, Goal, the charts, Leaderboard, Histogram, Map, Sheet) ends `title shown` or `title hidden` (its Show Title).
+  - A widget with Show User Filters on ends `, shows user filters`: its source's user filters show as chips under its title, which viewers can change.
 
-  Change them with `add-/update-/move-/remove-dashboard-widget` and `add-/update-/remove-dashboard-data-source`.
+  Change them with `add-/update-/move-/remove-dashboard-widget`, `add-/update-/move-/remove-sheet-column` and `add-/update-/remove-dashboard-data-source`.
 - `data sources:` lists the dashboard's data sources, by name: the name, its id in brackets, its kind (`Folder`, `Report (Full)`, `Report (Summary)`, `Custom`) with the folder or report it follows, `added in settings` for one added in the dashboard settings, the widgets using it, and when it reloads (`every time the dashboard opens` or `once per session`). A Custom source shows its business object, `filtered` when it has a filter, and its groups and totals: `Jobs by month [c1]: Custom (Jobs, grouped by 1 field: Total Sell (Total), added in settings), used by By month, refresh: every time the dashboard opens`. Widgets that share a source load it once and refresh together. Left out when the server answers no data sources. Under each source, indented:
-  - `filter:` a Custom source's filter as Logic Builder formula text (`(none: every record)` without one);
+  - `filter:` a Custom source's filter as Logic Builder formula text (`(none: every record)` without one), followed by the rows ticked as user filters (`user filter "Label": <rule>` with `  uid: …`, as `get-filter` prints a folder's);
+  - `user filters: its folder's (get-filter folder <id>)` (or report's) on a Folder or Report source whose folder or report has some;
   - `groups:` a Custom source's groups: name, key in brackets, field and bucket (`by month`, `in ranges of 5000`);
   - `values:` the source's values (a Custom source's, or ones added to a Folder or Report source): name, key in brackets, type and field. Widgets read a value by its key; `add-dashboard-widget --value` and `update-dashboard-data-source --remove-value` take the key or the name;
   - `report totals:` a Report source's own totals (its report's Count and summed columns) with their keys.
-- The refresh is fixed per kind (Folder and Custom: every time the dashboard opens; Report: once per session) and can't be changed.
+- The refresh is fixed per kind (Folder and Custom: every time the dashboard opens; Report: once per session). A source can also auto-refresh on a schedule while the dashboard is open: `auto-refresh every 15 minutes` shows inside its parentheses (set with `add-` / `update-dashboard-data-source --auto-refresh`).
 - `widgets json:` / `data sources json:` (only with the flags) are the lists on one line, with only the keys a save takes.
 - `layout json:` (only with `--layout-json`) is the whole layout on one line, with the panel and tab ids.
 - `layout version N, which this PATH CLI doesn't know` in place of the rows: the dashboard was saved by a newer PATH; this CLI can still change its name, context, title and sharing, not its layout.
@@ -116,4 +120,4 @@ dashboard context: Weekly sales meeting.
 
 **Related:** `list-dashboards`, `update-dashboard`, `delete-dashboard`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`update-dashboard`](update-dashboard.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`run-report`](run-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard-data`](get-dashboard-data.md), [`update-dashboard`](update-dashboard.md).

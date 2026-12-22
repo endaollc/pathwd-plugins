@@ -51,4 +51,4 @@ Milestones: New Customer
 
 **Related:** `update-record`, `link-record`, `pathway-run available --from dashboard`, `list-fields`.
 
-Related commands: [`link-record`](link-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md).
+Related commands: [`link-record`](link-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md).

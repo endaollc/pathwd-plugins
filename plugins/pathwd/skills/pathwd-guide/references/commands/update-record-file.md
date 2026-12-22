@@ -39,4 +39,4 @@ update-record-file --record-id 6ac54172dc615d8c41d303c3 --file-id 6ac541e60081b8
 
 **Related:** `list-record-files`, `list-file-types`, `upload-record-file`, `archive-record-file`.
 
-Related commands: [`update-record`](update-record.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-message`](update-message.md).
+Related commands: [`update-record`](update-record.md), [`update-sheet-cells`](update-sheet-cells.md), [`unarchive-record`](unarchive-record.md), [`unarchive-record-file`](unarchive-record-file.md), [`set-appointment`](set-appointment.md), [`update-record-note`](update-record-note.md), [`update-message`](update-message.md).

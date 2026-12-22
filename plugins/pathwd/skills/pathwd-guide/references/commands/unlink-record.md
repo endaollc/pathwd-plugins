@@ -54,4 +54,4 @@ On the PATHwd, unlinking counts as a removal: a credential with deletes off answ
 
 **Related:** `link-record`, `list-related-records`, `archive-record` (takes a record out of lists and totals without touching its links).
 
-Related commands: [`archive-record`](archive-record.md), [`create-record`](create-record.md), [`link-record`](link-record.md).
+Related commands: [`archive-record`](archive-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md), [`create-record`](create-record.md), [`link-record`](link-record.md).

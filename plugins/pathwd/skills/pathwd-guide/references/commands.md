@@ -208,10 +208,13 @@ Changing any of this is Designer work.
 | `create-folder-sticker` ✎ / `update-folder-sticker` ✎ / `hide-folder-sticker` ✎ / `show-folder-sticker` ✎ / `delete-folder-sticker` ✎✖ / `reset-folder-stickers` ✎✖ | A folder's own stickers, and hiding the business object's on it |
 | `create-custom-field` ✎ / `update-custom-field` ✎ / `delete-custom-field` ✎✖ | A report's filter-only Custom Fields |
 | `list-dashboards` / `get-dashboard <id or name>` | Dashboards the user can open; one with its layout, widgets (with their settings) and data sources (filter, groups, values with their keys) as readable lines (`--layout-json`, `--widgets-json`, `--data-sources-json` add the JSON to edit). Only where the account has Dashboards turned on |
+| `get-dashboard-data <id or name>` | What every widget of a dashboard shows, as the user sees it, in layout order: KPI and Goal values (comparison, sparkline points, goal, percent, pace), chart, Leaderboard and Histogram rows in draw order, Folder and Report rows, Sheet rows (record ids, cells, totals), Map pins, and the user widgets' lists (`--widget`, `--tab`, `--page`, `--per-page`). Only where the account has Dashboards turned on |
 | `create-dashboard` ✎ / `update-dashboard` ✎ / `delete-dashboard` ✎✖ | Make an empty dashboard (you own it) / change its name, context, title, sharing or whole layout, widget list or data-source list (`--layout`, `--widgets`, `--data-sources`, checked against the dashboard rules first) / delete it |
 | `update-dashboard-panel` ✎ | A panel's or tab's title, Show Background (`--no-background`, panels only) and stack direction |
-| `add-dashboard-widget` ✎ / `update-dashboard-widget` ✎ / `move-dashboard-widget` ✎ / `remove-dashboard-widget` ✎ | Add a widget of any type to a panel or tab (`--type`, `--in`) with every Widget Settings option as a flag (`--source`, `--value`, `--show-title`, KPI comparison and sparkline, Goal data type, target or limit, style and pace, Folder / Report item and views, User Pathways `--pathway`, `--set` for the rest) / change one / move it in or between stacks / remove it. A Folder or Report widget reuses a source of its folder or report or makes one named `Folder: <name>` / `Report: <name>`; a KPI or Goal on `count` adds a Count value to a source without one |
-| `add-dashboard-data-source` ✎ / `update-dashboard-data-source` ✎ / `remove-dashboard-data-source` ✎ | Add a Folder, Report (Full / Summary) or Custom source (`--filter` formula, `--include-archived`, `--group`, `--value`) / rename it, change its filter, groups and values (keys stay) / remove one no widget uses |
+| `add-dashboard-widget` ✎ / `update-dashboard-widget` ✎ / `move-dashboard-widget` ✎ / `remove-dashboard-widget` ✎ | Add a widget of any type to a panel or tab (`--type`, `--in`) with every Widget Settings option as a flag (`--source`, `--value`, `--show-title`, `--show-user-filters`, KPI comparison and sparkline, Goal data type, target or limit, style and pace, Folder / Report item and views, User Pathways `--pathway`, `--set` for the rest) / change one / move it in or between stacks / remove it. A Folder or Report widget reuses a source of its folder or report or makes one named `Folder: <name>` / the report's name; a KPI or Goal on `count` adds a Count value to a source without one |
+| `add-sheet-column` ✎ / `update-sheet-column` ✎ / `move-sheet-column` ✎ / `remove-sheet-column` ✎ | The columns of a Sheet widget (`add-dashboard-widget --type sheet`: an editable table of a data source's records): add a Field (`--field`, related with `--through`), Lookup, Subtable, Pathway, Milestones or report column (`--report-column`) / change its title, width, sort, `--editable`, `--total`, View and Edit users and roles / move it / remove it |
+| `update-sheet-cells <dashboard> --widget <sheet> --record <id>` ✎ / `unlink-sheet-cell` ✎ / `archive-sheet-record` ✎ | Write cells of one Sheet row (`--set <column>=<value>`, `--link <column>=<record id>`) / unlink a Lookup cell / archive the row's record, through the Sheet's own save with the user's permissions (editable columns only, Edit on the business object, a record of the Sheet's business object; archiving needs Archive on the business object). `get-dashboard-data --widget <sheet>` lists the rows with their record ids and the editable columns |
+| `add-dashboard-data-source` ✎ / `update-dashboard-data-source` ✎ / `remove-dashboard-data-source` ✎ | Add a Folder, Report (Full / Summary) or Custom source (`--filter` formula, `--include-archived`, `--group`, `--value`, `--user-filter`, `--auto-refresh`) / rename it, change its filter, user filters, groups, values (keys stay) and auto-refresh / remove one no widget uses |
 
 ### Pathways
 | Command | For |
@@ -253,24 +256,24 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | `path_find_records` | read | `search`, `find-records`, `list-records`, `get-record`, `list-related-records` |
 | `path_record_activity` | read | `list-record-files`, `list-record-notes`, `list-record-messages`, `list-record-emails`, `list-record-tasks`, `get-history-by-record`, `get-history-session`, `get-event-metadata` |
 | `path_my_work` | read | `list-user-tasks`, `list-notifications`, `list-feed`, `feed-unread-counts`, `feed-records`, `list-popups` |
-| `path_folders_reports` | read | `list-folders`, `list-reports`, `get-report`, `run-report`, `list-dashboards`, `get-dashboard` |
+| `path_folders_reports` | read | `list-folders`, `list-reports`, `get-report`, `run-report`, `list-dashboards`, `get-dashboard`, `get-dashboard-data` |
 | `path_calendars` | read | `list-calendars`, `get-calendar`, `list-calendar-groups`, `get-calendar-group`, `list-calendar-events`, `get-calendar-event`, `get-calendar-visibility` |
 | `path_pathways` | read | `pathway-run available`, `pathway-run map`, `pathway-run show`, `pathway-run list`, `pathway-run log` |
 | `path_create_record` | add | `create-record`, `link-record` |
 | `path_add_to_record` | add | `add-record-note`, `upload-record-file`, `send-message` |
 | `path_send_email` | add | `send-record-email` |
 | `path_download_record_file` | add | `download-record-file` |
-| `path_update_record` | change | `update-record`, `unarchive-record`, `unarchive-record-file`, `set-appointment`, `update-record-note`, `update-record-file`, `update-message` |
+| `path_update_record` | change | `update-record`, `update-sheet-cells`, `unarchive-record`, `unarchive-record-file`, `set-appointment`, `update-record-note`, `update-record-file`, `update-message` |
 | `path_run_pathway` | change | `pathway-run start`, `pathway-run submit`, `pathway-run act`, `pathway-run cancel`, `execute-pathway`, `run-step` |
 | `path_manage_tasks` | change | `create-task`, `edit-task`, `assign-task`, `complete-task` |
 | `path_my_settings` | change | `mark-notification-read`, `mark-all-notifications-read`, `pin-notification`, `update-notification-settings`, `update-profile`, `update-calendar-visibility` |
 | `path_manage_calendars` | change | `create-calendar`, `update-calendar`, `share-calendar`, `create-calendar-group`, `update-calendar-group`, `share-calendar-group`, `create-calendar-event`, `update-calendar-event` |
-| `path_manage_folders_reports` | change | `create-folder`, `update-folder`, `create-report`, `update-report`, `create-dashboard`, `update-dashboard`, `update-dashboard-panel`, `add-dashboard-widget`, `update-dashboard-widget`, `move-dashboard-widget`, `add-dashboard-data-source`, `update-dashboard-data-source`, `set-filter`, `create-folder-sticker`, `update-folder-sticker`, `hide-folder-sticker`, `show-folder-sticker`, `create-custom-field`, `update-custom-field` |
-| `path_archive_record` | remove | `archive-record`, `unlink-record` |
+| `path_manage_folders_reports` | change | `create-folder`, `update-folder`, `create-report`, `update-report`, `create-dashboard`, `update-dashboard`, `update-dashboard-panel`, `add-dashboard-widget`, `update-dashboard-widget`, `move-dashboard-widget`, `add-sheet-column`, `update-sheet-column`, `move-sheet-column`, `add-dashboard-data-source`, `update-dashboard-data-source`, `set-filter`, `create-folder-sticker`, `update-folder-sticker`, `hide-folder-sticker`, `show-folder-sticker`, `create-custom-field`, `update-custom-field` |
+| `path_archive_record` | remove | `archive-record`, `unlink-record`, `archive-sheet-record`, `unlink-sheet-cell` |
 | `path_remove_from_record` | remove | `archive-record-file`, `delete-record-file`, `delete-record-note`, `delete-message` |
 | `path_cancel_task` | remove | `cancel-task` |
 | `path_delete_calendar_items` | remove | `delete-calendar`, `delete-calendar-group`, `delete-calendar-event`, `clear-appointment` |
-| `path_delete_folder_report_items` | remove | `delete-folder-sticker`, `reset-folder-stickers`, `delete-custom-field`, `delete-dashboard`, `remove-dashboard-widget`, `remove-dashboard-data-source` |
+| `path_delete_folder_report_items` | remove | `delete-folder-sticker`, `reset-folder-stickers`, `delete-custom-field`, `delete-dashboard`, `remove-dashboard-widget`, `remove-sheet-column`, `remove-dashboard-data-source` |
 
 ## Every command
 
@@ -279,8 +282,10 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`add-dashboard-data-source`](../../pathwd-find-records/references/commands/add-dashboard-data-source.md) | `path_manage_folders_reports` | Add a data source to a dashboard, as the settings' Data Sources → Add New: a Folder, a Report (Full or Summary) or a Custom source (a business object… |
 | [`add-dashboard-widget`](../../pathwd-find-records/references/commands/add-dashboard-widget.md) | `path_manage_folders_reports` | Add a widget to a panel or tab of a dashboard, as the builder's Add Widget: into the empty panel or tab, else at the end of its widget stack… |
 | [`add-record-note`](commands/add-record-note.md) | `path_add_to_record` | Add a note to a record's Notes field, as the field's Add Note button does (posted as you, now) |
+| [`add-sheet-column`](../../pathwd-find-records/references/commands/add-sheet-column.md) | `path_manage_folders_reports` | Add a column to a dashboard Sheet widget, as its settings' + Add Column: a Field of the source's business object (--field), a related record's field… |
 | [`archive-record`](commands/archive-record.md) | `path_archive_record` | Archive a record (or several with --record-ids) via the Archive Record step |
 | [`archive-record-file`](commands/archive-record-file.md) | `path_remove_from_record` | Archive a file on a record |
+| [`archive-sheet-record`](commands/archive-sheet-record.md) | `path_archive_record` | Archive the record of a dashboard Sheet row, as the row's archive button does (only a Sheet with Archive record on has one). unarchive-record brings… |
 | [`assign-task`](commands/assign-task.md) | `path_manage_tasks` | Assign a task on a record to a user: --user takes the name list-users shows (or an email or id); a name two users share is refused, asking for the… |
 | [`cancel-task`](commands/cancel-task.md) | `path_cancel_task` | Cancel a task on a record |
 | [`clear-appointment`](commands/clear-appointment.md) | `path_delete_calendar_items` | Clear a record's appointment field (deletes the calendar event that owns it) |
@@ -290,7 +295,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`create-calendar-event`](commands/create-calendar-event.md) | `path_manage_calendars` | Create a calendar event (standalone, or a record appointment with --record/--field) |
 | [`create-calendar-group`](commands/create-calendar-group.md) | `path_manage_calendars` | Create a calendar group (Admins and Calendar Admins, as the web's Add Group form) |
 | [`create-custom-field`](../../pathwd-find-records/references/commands/create-custom-field.md) | `path_manage_folders_reports` | Add a filter-only Custom Field to a report: a calculation (--expression, expression syntax; task values as [Tasks.<task>.<value>]) or a Time Between… |
-| [`create-dashboard`](../../pathwd-find-records/references/commands/create-dashboard.md) | `path_manage_folders_reports` | Create an empty dashboard (no rows), as the web's + next to Dashboards: an Admin, or anyone with Create Reports on at least one business object |
+| [`create-dashboard`](../../pathwd-find-records/references/commands/create-dashboard.md) | `path_manage_folders_reports` | Create an empty dashboard (no rows), as the web's + next to Dashboards: Admins and Designers only |
 | [`create-folder`](../../pathwd-find-records/references/commands/create-folder.md) | `path_manage_folders_reports` | Create a folder with permissions (and its context: --context / --context-file) |
 | [`create-folder-sticker`](../../pathwd-find-records/references/commands/create-folder-sticker.md) | `path_manage_folders_reports` | Add a sticker of the folder's own (shown on its rows when its formula matches), saved the way the folder form saves it |
 | [`create-record`](commands/create-record.md) | `path_create_record` | Create a record on a business object |
@@ -317,7 +322,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`get-calendar-event`](commands/get-calendar-event.md) | `path_calendars` | Show one calendar event: title, when (your clock), calendar, the record and appointment field it is on, source (standalone, or the synced provider and… |
 | [`get-calendar-group`](commands/get-calendar-group.md) | `path_calendars` | Show a calendar group: its calendars, owner, what All Users get, and (for its owner or an Admin / Calendar Admin) who it is shared with |
 | [`get-calendar-visibility`](commands/get-calendar-visibility.md) | `path_calendars` | Show which calendars are shown or hidden on your Calendar page ("My Calendars"), and how much of each calendar group is shown |
-| [`get-dashboard`](../../pathwd-find-records/references/commands/get-dashboard.md) | `path_folders_reports` | Show a dashboard: its settings, what you can do with it, its revision, its layout as readable lines (each row's height, each panel's title and width… |
+| [`get-dashboard`](../../pathwd-find-records/references/commands/get-dashboard.md) | `path_folders_reports` | Show a dashboard: its settings, what you can do with it, its revision, its layout as readable lines (each row's height, "fills space" on the row that… |
+| [`get-dashboard-data`](../../pathwd-find-records/references/commands/get-dashboard-data.md) | `path_folders_reports` | What every widget of a dashboard shows, as the web app shows it to you (your permissions; each data source run once and shared by its widgets), in… |
 | [`get-event-metadata`](../../pathwd-history/references/commands/get-event-metadata.md) | `path_record_activity` | Get the metadata (and context) of a single history event (read-only) |
 | [`get-field`](commands/get-field.md) | `path_data_model` | Show one field: type, whether a value is mandatory, whether --data can write it, group, the relationship a linked field comes from, format, default… |
 | [`get-filter`](../../pathwd-find-records/references/commands/get-filter.md) | `path_data_model` | Print a stored Logic Builder filter as formula text (milestone criteria, task criteria, Fork conditions, folder/report/sticker filters, visibility… |
@@ -334,7 +340,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`list-business-objects`](commands/list-business-objects.md) | `path_data_model` | List business objects (id, name, plural), then each one's context: what the designer says it is for |
 | [`list-calendar-events`](commands/list-calendar-events.md) | `path_calendars` | List calendar events (all origins) in a date window: id, when (your clock; all-day events as days), calendar, from (the record id of a record… |
 | [`list-calendar-groups`](commands/list-calendar-groups.md) | `path_calendars` | List the calendar groups you can see, with their calendars and owner |
-| [`list-calendars`](commands/list-calendars.md) | `path_calendars` | List calendars: id, name, synced (google / outlook when merged with one), owner. get-calendar <id> shows who it is shared with |
+| [`list-calendars`](commands/list-calendars.md) | `path_calendars` | List calendars: id, name, status, synced (google / outlook when merged with one), owner |
 | [`list-dashboards`](../../pathwd-find-records/references/commands/list-dashboards.md) | `path_folders_reports` | List the dashboards the user can open, by name: id, rows, sharing (inherited from the parent account, or shared with child accounts), access (owner… |
 | [`list-feed`](commands/list-feed.md) | `path_my_work` | List your dashboard Feed (newest first), like the web Feed page |
 | [`list-field-groups`](commands/list-field-groups.md) | `path_data_model` | List a business object's field groups (id, name), then each one's context |
@@ -362,6 +368,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`mark-all-notifications-read`](commands/mark-all-notifications-read.md) | `path_my_settings` | Mark every unread Feed item read (the Feed page "Mark all as read"), or one record's with --record-id |
 | [`mark-notification-read`](commands/mark-notification-read.md) | `path_my_settings` | Mark one of your Feed items (or with --popup, a popup) as read |
 | [`move-dashboard-widget`](../../pathwd-find-records/references/commands/move-dashboard-widget.md) | `path_manage_folders_reports` | Move a widget within its panel's or tab's stack, or to another panel or tab, as the builder's ◀ ▶ and drag: it keeps its name, settings and data… |
+| [`move-sheet-column`](../../pathwd-find-records/references/commands/move-sheet-column.md) | `path_manage_folders_reports` | Move a column of a dashboard Sheet widget to another place in its column list, as dragging it in the Sheet settings (sorted columns sort in column… |
 | [`parse-filter`](../../pathwd-find-records/references/commands/parse-filter.md) | `path_data_model` | Validate a Logic Builder formula (e.g. '[Department] = "Retail" AND INMILESTONE("Lead")') against a business object without saving it |
 | [`pathway-run act`](../../pathwd-pathways/references/commands/pathway-run-act.md) | `path_run_pathway` | A non-advancing action on the paused screen, e.g. a lookup search: --set search=Acme [--set page=2] |
 | [`pathway-run available`](../../pathwd-pathways/references/commands/pathway-run-available.md) | `path_pathways` | Which pathways a user could start from a launch point (a record's Pathways tab, the dashboard, a folder or a task), each with its designer context… |
@@ -375,6 +382,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`pin-notification`](commands/pin-notification.md) | `path_my_settings` | Pin (or with --unpin, unpin) one of your Feed items |
 | [`remove-dashboard-data-source`](../../pathwd-find-records/references/commands/remove-dashboard-data-source.md) | `path_delete_folder_report_items` | Remove a data source from a dashboard, as the Data Sources tab's Delete: only one no widget uses (change or remove those widgets first) |
 | [`remove-dashboard-widget`](../../pathwd-find-records/references/commands/remove-dashboard-widget.md) | `path_delete_folder_report_items` | Remove a widget from a dashboard, as its settings' Remove Widget; its slot leaves its panel's or tab's stack |
+| [`remove-sheet-column`](../../pathwd-find-records/references/commands/remove-sheet-column.md) | `path_delete_folder_report_items` | Remove a column from a dashboard Sheet widget, as its row's remove button in the Sheet settings |
 | [`reset-folder-stickers`](../../pathwd-find-records/references/commands/reset-folder-stickers.md) | `path_delete_folder_report_items` | Put a folder's stickers back to Standard: only its business object's stickers, all shown |
 | [`run-report`](../../pathwd-find-records/references/commands/run-report.md) | `path_folders_reports` | Run a report and print its rows (the web app's report view; in real-world mode only reports the acting user can open): a table of record (the record… |
 | [`run-step`](../../pathwd-pathways/references/commands/run-step.md) | `path_run_pathway` | Run a workflow step on a record (triggers milestone evaluation) |
@@ -390,7 +398,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`unarchive-record`](commands/unarchive-record.md) | `path_update_record` | Unarchive a record |
 | [`unarchive-record-file`](commands/unarchive-record-file.md) | `path_update_record` | Unarchive a file on a record |
 | [`unlink-record`](commands/unlink-record.md) | `path_archive_record` | Unlink a record from its target on a given relationship |
-| [`update-calendar`](commands/update-calendar.md) | `path_manage_calendars` | Rename or recolor a calendar, or set what All Users get (view, edit or none) — the calendar's owner or an Admin / Calendar Admin |
+| [`unlink-sheet-cell`](commands/unlink-sheet-cell.md) | `path_archive_record` | Unlink the record a Lookup cell of a dashboard Sheet row links to, as clearing the cell in the Sheet does |
+| [`update-calendar`](commands/update-calendar.md) | `path_manage_calendars` | Rename or recolor a calendar, set what All Users get (view, edit or none), or activate / deactivate it — the calendar's owner or an Admin / Calendar… |
 | [`update-calendar-event`](commands/update-calendar-event.md) | `path_manage_calendars` | Update a calendar event, or link/unlink it to a record appointment field |
 | [`update-calendar-group`](commands/update-calendar-group.md) | `path_manage_calendars` | Rename a calendar group or change its calendars (Edit on the group), or set what All Users get (the group's owner or an Admin / Calendar Admin) |
 | [`update-calendar-visibility`](commands/update-calendar-visibility.md) | `path_my_settings` | Show or hide calendars and calendar groups on your Calendar page ("My Calendars"), the way its checkboxes save them |
@@ -408,6 +417,8 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`update-record-file`](commands/update-record-file.md) | `path_update_record` | Update a file on a record |
 | [`update-record-note`](commands/update-record-note.md) | `path_update_record` | Change the text of a note in a record's Notes field, as its Edit Note form does |
 | [`update-report`](../../pathwd-find-records/references/commands/update-report.md) | `path_manage_folders_reports` | Change a report's context or settings, saved the way the report form saves it (columns, filter, scheduling as stored) |
+| [`update-sheet-cells`](commands/update-sheet-cells.md) | `path_update_record` | Write cells of one row of a dashboard Sheet widget, as typing in the Sheet does: --set <column>=<value> for Field cells, --link <column>=<record id>… |
+| [`update-sheet-column`](../../pathwd-find-records/references/commands/update-sheet-column.md) | `path_manage_folders_reports` | Change a column of a dashboard Sheet widget, as the column's row in the Sheet settings: its title, width, sort, Editable, Total, View and Edit… |
 | [`upload-record-file`](commands/upload-record-file.md) | `path_add_to_record` | Upload one or more workspace files to a record |
 | [`use-account`](commands/use-account.md) | `path_account` | Set the default account for subsequent commands (kept for this connection), and show its session context: the account and its context (what the… |
 | [`web-link`](commands/web-link.md) | `path_account` | Print the PATH web app link to a record, folder or report, Tasks reports included (the same link the app opens and shares) |

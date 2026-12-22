@@ -84,4 +84,4 @@ Column context:
 
 **Related:** `list-reports` (ids, names, context), `get-report`, `find-records --group-by` (a grouped question with no saved report), `create-report`.
 
-Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md).
+Related commands: [`list-folders`](list-folders.md), [`list-reports`](list-reports.md), [`get-report`](get-report.md), [`list-dashboards`](list-dashboards.md), [`get-dashboard`](get-dashboard.md), [`get-dashboard-data`](get-dashboard-data.md).

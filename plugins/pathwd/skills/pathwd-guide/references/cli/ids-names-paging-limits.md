@@ -45,7 +45,7 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--note-id <id>` | `delete-record-note`, `update-record-note` |
 | `--pathway <id>` | `get-filter`, `set-filter` |
 | `--pathway-id <id>` | `execute-pathway`, `pathway-run map`, `pathway-run start` |
-| `--record <id>` | `create-calendar-event`, `update-calendar-event` |
+| `--record <id>` | `archive-sheet-record`, `create-calendar-event`, `unlink-sheet-cell`, `update-calendar-event`, `update-sheet-cells` |
 | `--record-id <id>` | `add-record-note`, `archive-record`, `archive-record-file`, `assign-task`, `cancel-task`, `complete-task`, `create-task`, `delete-message` and 31 more |
 | `--record-ids <ids>` | `archive-record` |
 | `--related-record-id <id>` | `link-record` |
@@ -78,6 +78,7 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--bo-name <name>` | Filter by business object name (resolved to ID) | `search` |
 | `--bo-name <name>` | Only this business object (by name) | `list-appointment-fields` |
 | `--calendar <id\|name>` | Calendar | `create-calendar-event`, `set-appointment`, `update-calendar-event` |
+| `--field <id\|name>` | A Field column: a field of the source's business object (or, with --through, of the related record) | `add-sheet-column` |
 | `--field <id\|name>` | Appointment field on the record | `clear-appointment`, `set-appointment` |
 | `--field <id\|name>` | Only this Notes field | `list-record-notes` |
 | `--field <id\|name>` | The appointment field (default: the record has only one) | `create-calendar-event`, `update-calendar-event` |
@@ -90,6 +91,7 @@ Every flag that names an existing thing, from the CLI's definitions:
 | `--map-relationship <name-or-id>` | Relationship (name or ID) from this folder's BO to the account's Address BO; sets map_enabled and map_relationship_id | `create-folder` |
 | `--move-events-to <calendar>` | Keep the events: move every one to this calendar (one you can edit); record appointments follow | `delete-calendar` |
 | `--pathway <id\|name>` | User Pathways: show only these dashboard pathways (repeat the flag; replaces the list) | `add-dashboard-widget`, `update-dashboard-widget` |
+| `--pathway <ids\|names\|all>` | A Pathway column: a button that runs the pathway on the row's record (a pathway with no starting record or one that starts on the Sheet's business object). Several, comma-separated: the row shows a Pathways link that lists those of them the record viewer's Card View lists for the row's record and viewer. "all": every pathway Card View lists for the row's record | `add-sheet-column` |
 | `--pathway-name <name>` | Pathway name (exact, case-insensitive) | `pathway-run map` |
 | `--pathway-name <name>` | Pathway name (resolved to ID) | `execute-pathway`, `pathway-run start` |
 | `--record-file <ids-or-names>` | Attach files already on the record: list-record-files id, file_id or file name, comma-separated (repeatable) | `send-record-email` |
@@ -123,6 +125,7 @@ Some list commands return **one page** by default (a full page can mean there ar
 |---|---|---|---|
 | `create-report` | **one page** (`--preview`) | 50 (`--per-page`) | `--all` |
 | `find-records` | **one page** | 25 (`--per-page`) | `--all` |
+| `get-dashboard-data` | **one page** | 25 (`--per-page`) | `--page` 2, 3, … (no `--all`) |
 | `get-history-by-record` | every page | 100 (`--limit`) | the default (`--page <n>` gives one page) |
 | `list-calendar-events` | **one page** (search only) | 25 (`--per-page`) | `--page` 2, 3, … (no `--all`) |
 | `list-feed` | **one page** | 25 (`--per-page`) | `--page` 2, 3, … (no `--all`) |
