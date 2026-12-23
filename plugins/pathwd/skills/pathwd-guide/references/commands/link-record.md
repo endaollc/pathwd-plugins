@@ -5,7 +5,10 @@ Runs with: path_create_record(command: "link-record", args: "<flags>") (add).
 ```
 Usage: link-record [options]
 
-Link two records via a relationship
+Link a record to an existing record on one of its relationships. Needs Edit on
+the business object of --record-id and a relationship its record viewer shows
+you (list-related-records gives the ids); View on the linked record's business
+object isn't needed, except for addresses
 
 Options:
   --record-id <id>          Source record ID
@@ -54,4 +57,4 @@ Linked record 6a9056455ff33756afba5084 (Job 26-0050) to record 6a9056c05ff33756a
 
 **Related:** `unlink-record`, `list-related-records` (check the link), `list-relationships`, `create-record` (create first, then link). A pathway that creates a linked record (a Job Item from its Job) usually links it too.
 
-Related commands: [`create-record`](create-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md).
+Related commands: [`create-record`](create-record.md), [`archive-record`](archive-record.md), [`unlink-record`](unlink-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md), [`list-related-records`](list-related-records.md).

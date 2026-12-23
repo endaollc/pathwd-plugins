@@ -29,7 +29,9 @@ Options:
                              business object
   --subtable <id|name>       A Subtable column: a relationship to the source's
                              business object (records that link to the row's
-                             record), by id, name or tab name
+                             record), by id, name or tab name. It starts with
+                             the columns and buttons of that relationship's tab
+                             in the record viewer (--config changes them)
   --pathway <ids|names|all>  A Pathway column: a button that runs the pathway
                              on the row's record (a pathway with no starting
                              record or one that starts on the Sheet's business

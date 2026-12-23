@@ -5,7 +5,9 @@ Runs with: path_archive_record(command: "unlink-record", args: "<flags>") (remov
 ```
 Usage: unlink-record [options]
 
-Unlink a record from its target on a given relationship
+Unlink a record from its target on a given relationship. Needs Edit on the
+business object of --record-id and a relationship its record viewer shows you
+(list-related-records gives the ids)
 
 Options:
   --record-id <id>        Source record ID
@@ -54,4 +56,4 @@ On the PATHwd, unlinking counts as a removal: a credential with deletes off answ
 
 **Related:** `link-record`, `list-related-records`, `archive-record` (takes a record out of lists and totals without touching its links).
 
-Related commands: [`archive-record`](archive-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md), [`create-record`](create-record.md), [`link-record`](link-record.md).
+Related commands: [`archive-record`](archive-record.md), [`archive-sheet-record`](archive-sheet-record.md), [`unlink-sheet-cell`](unlink-sheet-cell.md), [`create-record`](create-record.md), [`link-record`](link-record.md), [`list-related-records`](list-related-records.md).

@@ -143,11 +143,11 @@ Every reason the CLI gives:
 | `only the note's author can edit or delete it` |
 | `record … isn't visible to them` |
 | `that is Designer work and none of their roles has the Designer permission` |
-| `the …relationship (…) isn't visible to them in the record viewer` |
 | `the "…" (…) Notes field isn't visible to them in the record viewer` |
 | `the record is archived (its tasks are hidden)` |
 | `the session is on no record, and none of their roles has the Designer, User Admin (or Admin) permission` |
 | `the web's Users page needs Admin or User Admin` |
+| `their record viewer shows no relationship … on this record` |
 | `they can only view calendar "…" (no Edit permission)` |
 | `they can only view calendar group "…" (no Edit permission)` |
 | `they can't see calendar …` |

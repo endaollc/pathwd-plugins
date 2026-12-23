@@ -1,6 +1,6 @@
 # Docs version
 
-This plugin's skills carry PATH docs version `bbb87215092a`: the same guides, workflows and command pages the PATHwd connector's `path_docs` tool served when the plugin was built.
+This plugin's skills carry PATH docs version `f5f39a21cfde`: the same guides, workflows and command pages the PATHwd connector's `path_docs` tool served when the plugin was built.
 
 The connector reports the docs version it serves in the session context it returns (on `use-account`, `session-context` and the first command of a session), in the line "PATH docs version on this server: <version>."
 

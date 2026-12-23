@@ -334,7 +334,7 @@ On PATHwd each tool runs a group of commands: the tool takes the command, its ar
 | [`get-record`](commands/get-record.md) | `path_find_records` | Get a single record by ID, as the record viewer shows it to you: field names with display values under their field groups, related records with their… |
 | [`get-report`](../../pathwd-find-records/references/commands/get-report.md) | `path_folders_reports` | Show a report: its business object and type, its columns (column id, name, type, hidden, the COLUMN("name") a filter compares, a computed column's… |
 | [`hide-folder-sticker`](../../pathwd-find-records/references/commands/hide-folder-sticker.md) | `path_manage_folders_reports` | Hide an inherited business object sticker on this folder (it keeps showing on the business object's other folders) |
-| [`link-record`](commands/link-record.md) | `path_create_record` | Link two records via a relationship |
+| [`link-record`](commands/link-record.md) | `path_create_record` | Link a record to an existing record on one of its relationships |
 | [`list-accounts`](commands/list-accounts.md) | `path_account` | List your accounts (not the ones you've been deactivated in) |
 | [`list-appointment-fields`](commands/list-appointment-fields.md) | `path_data_model` | List the appointment fields calendar events can be scheduled on |
 | [`list-business-objects`](commands/list-business-objects.md) | `path_data_model` | List business objects (id, name, plural), then each one's context: what the designer says it is for |

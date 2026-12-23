@@ -21,9 +21,11 @@ viewer shows it to you. Text: a table (id, name, the list's columns), then Row
 Details with a value, Summary / Totals, linked record ids and the designer
 context of the business object, the relationship and each column (the field /
 relationship / pathway it is based on; once per session, like all context).
-Open any listed record with get-record --record-id <id>. Relationships the
-record viewer doesn't show you (hidden, visibility rules, business objects you
-can't view) are refused
+Open a listed record with get-record --record-id <id> (needs View on its
+business object; a direct relationship still shows its linked record's name,
+milestones and linked fields without it, as the card in the record viewer
+does). Only relationships the record viewer shows you on this record can be
+listed
 
 Options:
   --record-id <id>            The record whose related records to list
